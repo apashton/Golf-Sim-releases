@@ -1,0 +1,150 @@
+// The doors' own pages (docs/MENU-PLAN.md C; docs/MENU-BUILD.md session 4;
+// rough cut 4 in docs/roughcuts/menus.html): Play's and Practise's, opened
+// from the door's heading on Home - a second way in to what's already in
+// the course panel's sections, the putting panel's tabs and the menu's
+// Stats page, which all stay where they are.
+//   Practise: Where to practise - every Practise activity with its line and
+//   key - and Your plan: the practice plan's next session, the warm-up and
+//   the gapping session, and your level with Change. On the phone and the
+//   web the plan's card says why it isn't there (your stats are on the PC).
+//   Play: Carry on, Quick nine, Choose a course, With friends here, Make a
+//   course - and On your own: the bay season and the bay ladder, each with
+//   where you stand and a button that opens it.
+// What's said comes from what the game knows (the facts it's given): never
+// made up, and nothing where there's nothing to say.
+//
+// Pure: test/doorpages.test.mjs. Drawn by public/doorpage.js on the PC and
+// public/phonehome.js on the phone and the web.
+
+import { DOORS, activity, byDoor } from "./activities.mjs";
+import { carryView, seasonLine } from "./home.mjs";
+import { nextEvent } from "./season.mjs";
+import { ladderState, scopeLadder } from "./matchladder.mjs";
+import { levelName } from "./swinglevels.mjs";
+
+// The doors with a page of their own (the Tour's and Online's are their
+// panels).
+export const PAGE_DOORS = ["play", "practise"];
+export const hasPage = (door) => PAGE_DOORS.includes(door);
+
+// Why the plan isn't on the phone or the web yet (activities.mjs off: the
+// stats are the PC's for now - docs/STATS-CLOUD-PLAN.md).
+export const PLAN_WHY = "The practice plan, the warm-up and the gapping session are worked out from your stats, which are only kept on a PC for now. Play them on the PC's Practise page - and link this phone to it (Link my PC) to have your shots here counted there.";
+
+// ---- Where you stand -------------------------------------------------------------
+
+// Who plays a ladder at this bay as "you": solo, its one real player; at
+// the bay, the one picked to challenge (as), else the last real player on
+// it. s: its state (sim/matchladder.mjs ladderState). (The course panel's
+// own rule too: course/matchladder.js ladderMe.)
+export function offlineMe(L, s, as = null) {
+  const real = (s?.rungs ?? []).filter((id) => !s.players[id]?.bot);
+  if (L?.play === "solo") return real[0] ?? null;
+  return real.includes(as) ? as : (real.at(-1) ?? null);
+}
+
+// The bay ladder (the course panel's - not the online ones): its name and
+// where you stand on it - { name, text } - or null with no bay ladder.
+// list, current, as: the ladders as kept (course/matchladder.js "ladders").
+export function ladderStand({ list = [], current = null, as = {}, now = Date.now() } = {}) {
+  const L = scopeLadder(list ?? [], current, "offline");
+  if (!L) return null;
+  let s;
+  try {
+    s = ladderState(L, now);
+  } catch {
+    return { name: L.name, text: L.name };
+  }
+  const me = offlineMe(L, s, as?.[L.id] ?? null);
+  const at = me ? s.rungs.indexOf(me) : -1;
+  const who = L.play === "bay" && me ? `${s.players[me]?.name ?? me}: ` : "";
+  return { name: L.name, text: at >= 0 ? `${L.name} · ${who}rung ${at + 1} of ${s.rungs.length}` : `${L.name} · ${s.rungs.length} on it` };
+}
+
+// The bay season: the next event and where you stand (sim/home.mjs
+// seasonLine), that it's over, or null with none.
+export function seasonStand(season) {
+  if (!season?.events?.length) return null;
+  if (nextEvent(season) < 0) return { text: "This season's over - see how it ended, or start the next", over: true };
+  return { text: seasonLine(season)?.text ?? "", over: false };
+}
+
+// ---- The pages ---------------------------------------------------------------------
+
+// A row for an activity: { id, name, line, key, button: { label, go,
+// primary } } - the activity's go, its page or its level.
+function row(id, { label = "Play", primary = false, name = null, line = null, stand = null, version = "pc", on = false } = {}) {
+  const a = activity(id);
+  const go = a.page ? { page: a.page } : a.level ? { level: true } : { ...a.go };
+  return { id, name: name ?? a.name, line: line ?? a.line, stand, key: version === "pc" ? (a.key ?? null) : null, on, button: { label, go, primary } };
+}
+
+// The practice plan's run going now ("warmup", "gapping", "plan") stops
+// from its row.
+const planRow = (id, plan, running, opts) => (running === plan ? { ...row(id, opts), stand: "On now", button: { label: "Stop", go: { plan: "stop" }, primary: false } } : row(id, opts));
+
+// Practise's page:
+//   version  "pc", "phone" or "web"
+//   place    the activity being played now (sim/bartabs.mjs placeNow)
+//   plan     the practice plan's next session from the stats (practiceplan.js
+//            suggested: { drill, why }) - said only when the stats said why
+//   running  a plan's session going now: "warmup", "gapping" or "plan"
+//   level    { level, progress } - the swing's level and how far to the next
+export function practisePage({ version = "pc", place = null, plan = null, running = null, level = null } = {}) {
+  const door = DOORS.find((d) => d.id === "practise");
+  const where = byDoor("practise", { version })
+    .filter((a) => !a.go?.plan && !a.level && a.go)
+    .map((a) => row(a.id, { version, on: a.id === place }));
+  const planOn = byDoor("practise", { version }).some((a) => a.go?.plan);
+  const lv = level?.level ? { name: levelName(level.level), line: level.progress || activity("level").line } : null;
+  const levelRows = lv ? [{ heading: "Your level" }, { ...row("level", { label: "Change", version }), name: lv.name, line: lv.line }] : [];
+  let card;
+  if (planOn) {
+    const next = plan?.drill?.name && plan.why ? plan : null;
+    const first = next
+      ? planRow("practice-plan", "plan", running, { label: "Start", primary: true, version, name: `Next: ${next.drill.name}`, line: `${next.why} From your stats.` })
+      : planRow("practice-plan", "plan", running, { label: "Start", primary: true, version });
+    card = { id: "plan", title: "Your plan", rows: [first, planRow("warmup", "warmup", running, { label: "Start", version }), planRow("gapping", "gapping", running, { label: "Start", version }), ...levelRows] };
+  } else card = { id: "plan", title: "Your plan", note: PLAN_WHY, rows: levelRows };
+  return { door: door.id, name: door.name, line: door.line, cards: [{ id: "where", title: "Where to practise", rows: where }, card] };
+}
+
+// Play's page:
+//   carry   the round under way: { course, hole, toPar } (sim/home.mjs)
+//   season  the bay season (course.js season), or null
+//   ladder  the bay ladder's stand (ladderStand), or null
+export function playPage({ version = "pc", carry = null, season = null, ladder = null } = {}) {
+  const door = DOORS.find((d) => d.id === "play");
+  const c = carryView(carry);
+  const round = [
+    ...(c ? [row("carry", { label: c.button, primary: true, version, line: [c.course, c.line].filter(Boolean).join(" · ") })] : []),
+    row("quick-nine", { version }),
+    row("choose-course", { label: "Choose", version }),
+    row("friends-here", { label: "Players", version }),
+    row("designer", { label: "Open", version }),
+  ].filter((r) => byDoor("play", { version }).some((a) => a.id === r.id));
+  const ss = seasonStand(season);
+  const own = [
+    row("bay-season", { label: ss ? "Open" : "Start one", version, stand: ss?.text || null }),
+    row("bay-ladder", { label: ladder ? "Open" : "Make one", version, stand: ladder?.text ?? null }),
+  ];
+  return {
+    door: door.id,
+    name: door.name,
+    line: door.line,
+    cards: [
+      { id: "round", title: "Play a round", rows: round },
+      { id: "own", title: "On your own", rows: own },
+    ],
+  };
+}
+
+// A door's page, from what the game knows now (facts: the two above's).
+export function doorPageView(door, facts = {}) {
+  if (door === "practise") return practisePage(facts);
+  if (door === "play") return playPage(facts);
+  return null;
+}
+
+// Every go the pages can ask for (playFromHome does each: app/playfrom.js).
+export const PAGE_GOS = ["level", "plan"];
