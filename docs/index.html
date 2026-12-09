@@ -64,6 +64,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .btn-go { background: var(--flag); color: #10150f; box-shadow: 0 4px 0 #10150f; }
 .btn-quiet { background: transparent; color: var(--on-dark); border-color: color-mix(in srgb, var(--on-dark) 60%, transparent); }
 .btn-sm { padding: 9px 16px; font-size: 14px; box-shadow: 0 3px 0 #10150f; }
+/* Join our Discord: Discord's own blue, so it's known at a glance. */
+.btn-discord { background: #5865f2; color: #fff; box-shadow: 0 4px 0 #10150f; }
+.btn-discord svg { width: 22px; height: 22px; flex: none; }
+.btn-discord.btn-sm { box-shadow: 0 3px 0 #10150f; }
+.top .btn-discord { margin-left: 0; }
+@media (max-width: 720px) { .top .btn-discord { margin-left: auto; } .top .btn-discord + .btn { margin-left: 0; } }
 
 /* The hero: the tee, the tracer, the headline. */
 .hero { position: relative; color: var(--on-dark); background: var(--turf-deep); overflow: hidden; }
@@ -162,6 +168,20 @@ section { padding-block: clamp(56px, 8vw, 96px); }
 
 /* Works with: a band of turf. */
 .band { background: var(--turf); color: var(--on-dark); }
+/* The clubhouse: the Discord server, its button and its QR code. */
+.clubhouse { background: var(--turf-deep); color: var(--on-dark); }
+.clubhouse .wrap { display: grid; grid-template-columns: 1.4fr auto; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.clubhouse h2 { font-size: clamp(38px, 5.5vw, 60px); text-transform: uppercase; }
+.clubhouse h2 span { color: var(--flag); }
+.clubhouse p { color: color-mix(in srgb, var(--on-dark) 90%, transparent); max-width: 36rem; }
+.clubhouse ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; color: color-mix(in srgb, var(--on-dark) 90%, transparent); }
+.clubhouse .intro { display: grid; gap: 18px; justify-items: start; }
+.clubhouse .btn-discord { font-size: 19px; padding: 16px 28px; }
+.clubhouse figure { margin: 0; display: grid; gap: 10px; justify-items: center; text-align: center; font-size: 14px; color: color-mix(in srgb, var(--on-dark) 80%, transparent); }
+.clubhouse figure svg { width: clamp(180px, 22vw, 240px); height: auto; border-radius: 10px; border: 3px solid #10150f; }
+@media (max-width: 820px) { .clubhouse .wrap { grid-template-columns: 1fr; } }
+/* On a phone the code's no use - it's the phone that scans. */
+@media (max-width: 720px) { .clubhouse figure { display: none; } }
 .band .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
 .band .wrap > * { min-width: 0; }
 .band h2 { font-size: clamp(38px, 5.5vw, 60px); text-transform: uppercase; }
@@ -224,6 +244,7 @@ details pre { margin: 12px 0 0; white-space: pre-wrap; font: 400 13px/1.55 var(-
       <a href="#features">What's in it</a>
       <a href="#get-it">Get it</a>
     </nav>
+    <a class="btn btn-discord btn-sm" href="https://discord.gg/MdJNKsnBfT"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm4 6.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm4 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm4 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>Discord</a>
     <a data-goatcounter-click="download-windows-top-bar" class="btn btn-go btn-sm" href="https://github.com/apashton/Golf-Sim-releases/releases/latest">Download</a>
   </div>
 </header>
@@ -240,6 +261,7 @@ details pre { margin: 12px 0 0; white-space: pre-wrap; font: 400 13px/1.55 var(-
         <a data-goatcounter-click="download-windows-hero" class="btn btn-go" href="https://github.com/apashton/Golf-Sim-releases/releases/latest">Download for Windows</a>
         <a data-goatcounter-click="download-android-hero" class="btn btn-quiet" href="https://github.com/apashton/Golf-Sim-releases/releases/latest/download/A-Squared-Golf-Android.apk">Download for Android</a>
         <a data-goatcounter-click="play-web-hero" class="btn btn-quiet" href="https://a2golf-relay.rougelinks.workers.dev/">Play in your browser</a>
+        <a class="btn btn-discord" href="https://discord.gg/MdJNKsnBfT"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm4 6.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm4 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm4 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>Join our Discord</a>
         <a data-goatcounter-click="trailer" class="btn btn-quiet" id="trailer" href="#" hidden>Watch the trailer</a>
         <small>Windows 10 or 11, updates itself · Android: a test version, <a href="#android" data-goatcounter-click="how-to-install-android">how to install it</a> · In a browser: nothing to install, iPhones too - <a href="#browser" data-goatcounter-click="about-web">a test version</a></small>
       </div>
@@ -405,6 +427,26 @@ details pre { margin: 12px 0 0; white-space: pre-wrap; font: 400 13px/1.55 var(-
         <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 16h24a8 8 0 0 1 8 8v6a6 6 0 0 1-11 3l-3-4H18l-3 4a6 6 0 0 1-11-3v-6a8 8 0 0 1 8-8z"/><path d="M13 22v6M10 25h6"/><circle cx="33" cy="23" r="1.5"/><circle cx="36" cy="27" r="1.5"/></svg><b>Game controller</b><span>The right stick, back and through</span></li>
         <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="6" width="22" height="36" rx="11"/><path d="M24 6v12M13 18h22"/></svg><b>Mouse</b><span>A pull and a push on the PC</span></li>
       </ul>
+    </div>
+  </section>
+
+  <section class="clubhouse" id="discord" aria-labelledby="discord-title">
+    <div class="wrap">
+      <div class="intro" style="margin: 0">
+        <p class="eyebrow" style="color: var(--flag)">The clubhouse</p>
+        <h2 id="discord-title">Join us <span>on Discord</span></h2>
+        <p>A² Golf's own server, where the players and the people making the game meet.</p>
+        <ul>
+          <li>Get help setting up your bay, your launch monitor or your phone.</li>
+          <li>Show off your best rounds, highlights and the courses you've made.</li>
+          <li>Find friends to play online, and say what you'd like in the game next.</li>
+        </ul>
+        <a class="btn btn-discord" href="https://discord.gg/MdJNKsnBfT"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm4 6.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm4 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm4 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>Join our Discord</a>
+      </div>
+      <figure>
+        <svg viewBox="0 0 37 37" role="img" aria-label="QR code: join A² Golf on Discord"><rect width="37" height="37" fill="#fff"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM21 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM20 7h1v1h-1zM23 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM14 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM32 13h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM4 15h1v1h-1zM6 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM24 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM32 17h1v1h-1zM6 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM13 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM31 19h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM23 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM11 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM30 22h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM16 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM18 31h1v1h-1zM20 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM30 32h1v1h-1z" fill="#1f5a2e"/></svg>
+        <figcaption>On your computer? Scan it with your phone.</figcaption>
+      </figure>
     </div>
   </section>
 
