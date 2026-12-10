@@ -1,0 +1,344 @@
+/* Home on the PC (home.js): over the picture below the top bar, as the
+   Online panel is - the game's own greens, yellow, type and pills (the
+   owner, 11 November 2026: "not deviate too much from the current look").
+   Rough cut 1 in docs/roughcuts/menus.html: the head and date, Carry on,
+   the four doors side by side (two by two on a narrow window), the small
+   row. A fixed size in pixels, drawn larger on a big screen (zoom: --big,
+   theme.css). And the A² mark in the top bar, a button that opens it. */
+
+.bay-help.home-panel {
+  align-items: start;
+  padding-top: 3vh;
+}
+.bay-help > .home-box {
+  zoom: var(--big);
+  width: min(94vw, 1180px);
+  max-width: calc(min(94vw, 1180px * var(--big)) / var(--big));
+  max-height: calc(88vh / var(--big));
+  overflow: auto;
+  padding: 22px 26px 18px;
+  font-size: 15px;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.home-box p {
+  margin: 0;
+}
+.home-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+.home-head h2 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 0.04em;
+}
+.home-date {
+  color: var(--muted);
+}
+.home-box .k {
+  display: block;
+  font: 700 12px var(--font-display);
+  color: var(--green);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.home-carry {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 16px;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  background: rgba(3, 12, 7, 0.5);
+}
+.home-carry .k {
+  display: inline;
+}
+.home-carry button {
+  margin-left: auto;
+}
+.home-doors {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 1100px) {
+  .home-doors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.home-door {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px 16px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: rgba(3, 12, 7, 0.45);
+}
+/* The door with something waiting: an online match, this week's Tour not
+   played (at most one: sim/home.mjs homeView). */
+.home-door.call {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.home-box .home-door h3 {
+  margin: 0;
+  font: 700 23px var(--font-display);
+  color: var(--text);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.home-line {
+  color: var(--muted);
+}
+.home-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.home-box button {
+  font: 600 15px var(--font-display);
+  letter-spacing: 0.03em;
+  padding: 7px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  color: var(--text);
+  cursor: pointer;
+}
+.home-box button.primary {
+  color: #13200f;
+}
+.home-box button.quiet {
+  background: none;
+  border-color: transparent;
+  color: var(--muted);
+}
+.home-box button.quiet:hover {
+  color: var(--text);
+}
+.home-live {
+  margin-top: auto !important;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+}
+.home-live em {
+  font-style: normal;
+  color: var(--accent);
+}
+.home-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+.home-esc {
+  margin-left: auto;
+}
+
+/* The A² mark: a button that opens Home, looking as it always has. */
+header.topbar button.brand-mark {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-height: 0;
+  background: radial-gradient(circle at 30% 25%, #2f8a57, #134a2d);
+  cursor: pointer;
+}
+header.topbar button.brand-mark:hover,
+header.topbar button.brand-mark[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* A door's heading on Home: a button to its own page (Play's, Practice's). */
+.home-box .home-door h3 .home-door-open {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.home-box .home-door h3 .home-door-open span {
+  color: var(--green);
+}
+.home-box .home-door h3 .home-door-open:hover,
+.home-box .home-door h3 .home-door-open:focus-visible {
+  color: var(--accent);
+}
+
+/* A door's own page (doorpage.js; rough cut 4): Home's box, two cards side
+   by side - Where to practise and Your plan, or Play a round and On your
+   own - each a list of rows with a line saying what it is, the key where
+   it has one and a button. */
+.door-box .home-head .page-back {
+  align-self: center;
+  padding: 5px 10px;
+}
+.door-box .home-head h2 + .home-date {
+  font-size: 14px;
+}
+.page-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .page-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.page-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 18px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: rgba(3, 12, 7, 0.45);
+  min-width: 0;
+}
+.home-box .page-card h3,
+.home-box .page-card h4 {
+  margin: 0 0 6px;
+  font: 700 12px var(--font-display);
+  color: var(--green);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.home-box .page-card h4 {
+  margin-top: 12px;
+}
+.page-note {
+  color: var(--muted);
+}
+.page-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.page-row:last-child {
+  border-bottom: 0;
+}
+.page-what {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.page-what b {
+  font: 600 16px var(--font-display);
+  letter-spacing: 0.02em;
+}
+.page-what small {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.page-stand {
+  color: var(--green);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.page-name {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.page-row.on .page-what b,
+.page-here {
+  color: var(--accent);
+}
+.page-here {
+  font-size: 12px;
+}
+.page-do {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.page-do kbd {
+  font: 600 12px var(--font-display);
+  border: 1px solid var(--edge-strong, var(--edge));
+  border-radius: 5px;
+  padding: 1px 6px;
+  color: var(--text);
+}
+
+/* A suggestion at a natural stop (suggestcard.js; rough cut 5): a corner
+   card over the picture's bottom-left, not a dialog - the yellow edge all
+   round, what just finished in Home's small green capitals, the suggestion
+   in a line, one button and Not now. With the screens separate it's in
+   the command centre, fixed to that window's corner over its boxes (and
+   suggestcard.js keeps it clear of the top bar's). */
+.corner-card.suggest-card {
+  left: 3%;
+  bottom: 6%;
+  width: min(38%, 640px);
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  padding: 1em 1.25em 1.05em;
+  border: 1px solid var(--accent);
+  border-radius: 1em;
+  background: rgba(6, 18, 11, 0.86);
+  font-size: clamp(14px, 1.1vw, calc(22 * var(--up)));
+  line-height: 1.4;
+}
+.corner-card.suggest-card[hidden] {
+  display: none;
+}
+.suggest-card .k {
+  font: 700 0.75em var(--font-display);
+  color: var(--green);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.suggest-title {
+  font-size: 1.4em;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+}
+.suggest-line {
+  color: var(--muted);
+}
+.suggest-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+  margin-top: 0.25em;
+}
+.suggest-buttons button {
+  font: 600 1em var(--font-display);
+  letter-spacing: 0.03em;
+  padding: 0.45em 1.1em;
+  border-radius: 0.7em;
+}
+.suggest-buttons button.primary {
+  color: #13200f;
+}
+.suggest-buttons button.quiet {
+  background: none;
+  border-color: var(--edge);
+  color: var(--muted);
+}
+.suggest-buttons button.quiet:hover {
+  color: var(--text);
+}
+body.controls-window > .corner-card.suggest-card {
+  position: fixed;
+  z-index: 1000;
+  background: rgb(6, 18, 11);
+}

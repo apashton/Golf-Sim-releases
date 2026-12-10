@@ -1,0 +1,53 @@
+{
+  "about": "What the sessions ask the owner to try in A² Golf Beta: shown only there (Settings - System - Things to try in the Beta), each marked fine or not right with a few words, and sent to Claude as a report. Add one with each change worth trying at the bay: an id of its own (lower case and dashes), the date, which change it is for (from) and the ask in a player's words - what to do and what to look for. It leaves the file once the owner has marked it and a session has read the result. docs/BETA-INSTALL.md.",
+  "checks": [
+    {
+      "id": "beta-install-first-start",
+      "added": "2026-12-10",
+      "from": "the beta install",
+      "ask": "Install A² Golf Beta (A-Squared-Golf-Beta-Setup on the newest pre-release) and start it: your settings, players, stats and courses from A² Golf should all be there - and A² Golf, started afterwards, just as it was."
+    },
+    {
+      "id": "beta-install-tour",
+      "added": "2026-12-10",
+      "from": "the beta install",
+      "ask": "Open the Tour in the Beta: it should say the Tour is played on A² Golf, with the web boards' link and no events to play."
+    },
+    {
+      "id": "beta-install-online",
+      "added": "2026-12-10",
+      "from": "the beta install",
+      "ask": "Online: host a game in the Beta and try to join it from A² Golf, the web version or the phone - each side should say which app the game is on. Two Betas should play together as before."
+    },
+    {
+      "id": "beta-install-updates",
+      "added": "2026-12-10",
+      "from": "the beta install",
+      "ask": "In the Beta, Settings - System - Updates should say it's A² Golf Beta; when the next build is made, it should update to it by itself while A² Golf stays on the stable release."
+    },
+    {
+      "id": "beta-install-switch",
+      "added": "2026-12-10",
+      "from": "the beta install",
+      "ask": "With both apps installed, press Switch to A² Golf under Settings - System - Updates: the Beta closes and A² Golf opens with its own settings and the Omni working; switch back the same way. (A PC with only one of them shouldn't show the button.)"
+    },
+    {
+      "id": "greens-low-woods-hybrids",
+      "added": "2026-12-08",
+      "from": "the greens (S2), in 3.0.807",
+      "ask": "Play a round with a few low woods and hybrids into greens: do they pull up about where the Omni's carry and a firm green would say (about 33 yards from a low hybrid)?"
+    },
+    {
+      "id": "up-and-down-an-hour",
+      "added": "2026-12-06",
+      "from": "up and down's crash fixed, in 3.0.803",
+      "ask": "Play up and down for an hour, then send a report: do the pictures on the card stay near 200, and has it crashed at all?"
+    },
+    {
+      "id": "chips-stop-where-omni-says",
+      "added": "2026-12-06",
+      "from": "chips that check, in 3.0.803",
+      "ask": "Chip on the chipping green and on a course: do chips stop about where the Omni says they should?"
+    }
+  ]
+}
