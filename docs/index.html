@@ -195,7 +195,8 @@ section { padding-block: clamp(56px, 8vw, 96px); }
 .steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 18px; counter-reset: step; }
 .steps li { display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start; }
 .steps li::before { counter-increment: step; content: counter(step); font: 400 30px/48px var(--display); text-align: center; width: 48px; height: 48px; border-radius: 50%; background: var(--flag); color: #10150f; border: 3px solid #10150f; }
-.steps b { display: block; font-size: 18px; margin-bottom: 2px; }
+.steps li > div > b { display: block; font-size: 18px; margin-bottom: 2px; }
+.steps p b { color: var(--fg); }
 .steps p { color: var(--muted); }
 .android { margin-top: 30px; padding-top: 24px; border-top: 2px solid var(--line); display: grid; gap: 12px; justify-items: start; }
 .android h3 { font-size: 28px; text-transform: uppercase; }
@@ -230,6 +231,26 @@ footer .wrap { display: grid; gap: 18px; }
 details { border-top: 1px solid var(--line); padding-block: 12px; }
 details summary { cursor: pointer; font-weight: 700; color: var(--fg); }
 details pre { margin: 12px 0 0; white-space: pre-wrap; font: 400 13px/1.55 var(--data); color: var(--muted); max-height: 420px; overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+/* Getting it: what Windows shows, drawn, and the questions people ask. */
+.warn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 12px 0 4px; }
+.warn figure { margin: 0; display: grid; gap: 6px; }
+.warn figcaption { font-size: 14px; color: var(--muted); }
+.ss { background: #0b5394; color: #fff; border-radius: 8px; padding: 14px 14px 12px; font: 400 12.5px/1.4 "Segoe UI", system-ui, sans-serif; display: grid; gap: 8px; min-height: 168px; align-content: start; border: 2px solid #10150f; }
+.ss b { font: 600 17px/1.15 "Segoe UI", system-ui, sans-serif; }
+.ss .ss-link { text-decoration: underline; justify-self: start; }
+.ss dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0 10px; }
+.ss dd { margin: 0; overflow-wrap: anywhere; }
+.ss .ss-buttons { display: flex; gap: 8px; justify-content: flex-end; margin-top: auto; }
+.ss .ss-buttons span { border: 1px solid #fff; padding: 4px 12px; }
+.ss .press { outline: 3px solid var(--flag); outline-offset: 3px; border-radius: 2px; }
+@media (max-width: 560px) { .warn { grid-template-columns: 1fr; } }
+p.small { font-size: 14px; color: var(--muted); }
+.premium { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 3px 9px 2px; border-radius: 999px; background: var(--flag); color: #10150f; border: 2px solid #10150f; font: 700 12px/1.2 var(--body); letter-spacing: 0.08em; text-transform: uppercase; }
+.faq { display: grid; gap: 10px; max-width: 52rem; }
+.faq details { background: var(--surface); border: 2px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.faq summary { font: 700 17px/1.3 var(--body); cursor: pointer; }
+.faq details p, .faq details ul { margin: 10px 0 0; color: var(--muted); }
+.faq details li { margin: 4px 0; }
 </style>
 </head>
 <body>
@@ -243,9 +264,10 @@ details pre { margin: 12px 0 0; white-space: pre-wrap; font: 400 13px/1.55 var(-
       <a href="#together">Play together</a>
       <a href="#features">What's in it</a>
       <a href="#get-it">Get it</a>
+      <a href="#questions">Questions</a>
     </nav>
     <a class="btn btn-discord btn-sm" href="https://discord.gg/MdJNKsnBfT"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm4 6.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm4 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm4 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>Discord</a>
-    <a data-goatcounter-click="download-windows-top-bar" class="btn btn-go btn-sm" href="https://github.com/apashton/Golf-Sim-releases/releases/latest">Download</a>
+    <a data-goatcounter-click="download-windows-top-bar" data-windows-installer class="btn btn-go btn-sm" href="https://github.com/apashton/Golf-Sim-releases/releases/latest">Download</a>
   </div>
 </header>
 
@@ -254,16 +276,16 @@ details pre { margin: 12px 0 0; white-space: pre-wrap; font: 400 13px/1.55 var(-
     <img src="img/hero.jpg" alt="The 13th tee of Arrowmill Park in A² Golf, a par 4 of 300 yards: the fairway striped ahead between old oaks and thick scrub, a path running off into the trees.">
     <svg class="tracer" viewBox="0 0 520 600" preserveAspectRatio="none" aria-hidden="true"><path d="M 150 600 C 140 300, 120 120, 70 330"/></svg>
     <div class="wrap">
-      <p class="eyebrow">A golf game for Windows, Android and your browser</p>
+      <p class="eyebrow">A free-to-play golf game for Windows, Android and your browser</p>
       <h1 id="hero-title">Play it as a game. <span>Or with your launch monitor.</span></h1>
       <p class="lede">A real golf game to play alone or with friends, swung with a finger, a mouse or a controller. Got a launch monitor? Every course, game, challenge and the weekly Tour works with it too.</p>
       <div class="cta">
-        <a data-goatcounter-click="download-windows-hero" class="btn btn-go" href="https://github.com/apashton/Golf-Sim-releases/releases/latest">Download for Windows</a>
+        <a data-goatcounter-click="download-windows-hero" data-windows-installer class="btn btn-go" href="https://github.com/apashton/Golf-Sim-releases/releases/latest">Download for Windows</a>
         <a data-goatcounter-click="download-android-hero" class="btn btn-quiet" href="https://github.com/apashton/Golf-Sim-releases/releases/latest/download/A-Squared-Golf-Android.apk">Download for Android</a>
         <a data-goatcounter-click="play-web-hero" class="btn btn-quiet" href="https://a2golf-relay.rougelinks.workers.dev/">Play in your browser</a>
         <a class="btn btn-discord" href="https://discord.gg/MdJNKsnBfT"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm4 6.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm4 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm4 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>Join our Discord</a>
         <a data-goatcounter-click="trailer" class="btn btn-quiet" id="trailer" href="#" hidden>Watch the trailer</a>
-        <small>Windows 10 or 11, updates itself · Android: a test version, <a href="#android" data-goatcounter-click="how-to-install-android">how to install it</a> · In a browser: nothing to install, iPhones too - <a href="#browser" data-goatcounter-click="about-web">a test version</a></small>
+        <small>Windows 10 or 11, updates itself · Android: <a href="#android" data-goatcounter-click="how-to-install-android">how to install it</a> · In a browser: nothing to install, iPhones too - <a href="#browser" data-goatcounter-click="about-web">how it works</a></small>
       </div>
       <dl class="shot" aria-label="A 7 iron as the shot data screen shows it">
         <div><dt>Club</dt><dd>7i</dd></div>
@@ -338,7 +360,7 @@ details pre { margin: 12px 0 0; white-space: pre-wrap; font: 400 13px/1.55 var(-
         <article class="row">
           <div class="pic"><img src="img/pong.jpg" alt="Golf pong on the putting green: three triangles of cups across the green, the ball's line drawn to them, the clubhouse behind." loading="lazy"></div>
           <div class="words">
-            <h3>Play friends online</h3>
+            <h3>Play friends online <span class="premium" title="Premium: included in free to play">Premium</span></h3>
             <ul>
               <li>Up to 8 players, on their own PCs and phones, across the house or across the country.</li>
               <li>Nobody waits a turn: everyone hits when they're ready, so a round takes about an hour.</li>
@@ -350,7 +372,7 @@ details pre { margin: 12px 0 0; white-space: pre-wrap; font: 400 13px/1.55 var(-
         <article class="row">
           <div class="pic"><img src="img/together.jpg" alt="A scramble in A² Golf on a parkland par 4: three players' drives have landed, and the captain's card asks Anna, Ben and Cy which ball they'll all play - Anna's, 98 yards out in the rough, Ben's at 106 or Cy's at 91 - with the hole's map beside it." loading="lazy"></div>
           <div class="words">
-            <h3>One team, not against each other</h3>
+            <h3>One team, not against each other <span class="premium" title="Premium: included in free to play">Premium</span></h3>
             <ul>
               <li>Host a game together and everyone's on one team - from across the house or across the country.</li>
               <li>It's a scramble: everyone hits, the captain picks the best ball, and you all play the next shot from there until it's in.</li>
@@ -362,7 +384,7 @@ details pre { margin: 12px 0 0; white-space: pre-wrap; font: 400 13px/1.55 var(-
         <article class="row">
           <div class="pic"><img src="img/tour.jpg" alt="The 1st tee of Watling Pines in A² Golf, a par 5 of 459 yards: a striped fairway running away between banks of gorse to a corridor of tall pines." loading="lazy"></div>
           <div class="words">
-            <h3>The Tour, every week</h3>
+            <h3>The Tour, every week <span class="premium" title="Premium: included in free to play">Premium</span></h3>
             <ul>
               <li>The same for every player in the world, with its leaderboards: a week opens by itself on Monday and closes the next.</li>
               <li>A green to putt on, up and down, and a nine-hole round on one of the courses that come with the game, with the week's pins and weather.</li>
@@ -432,7 +454,7 @@ details pre { margin: 12px 0 0; white-space: pre-wrap; font: 400 13px/1.55 var(-
 
   <section class="clubhouse" id="discord" aria-labelledby="discord-title">
     <div class="wrap">
-      <div class="intro" style="margin: 0">
+      <div class="intro" id="clubhouse" style="margin: 0">
         <p class="eyebrow" style="color: var(--flag)">The clubhouse</p>
         <h2 id="discord-title">Join us <span>on Discord</span></h2>
         <p>A² Golf's own server, where the players and the people making the game meet.</p>
@@ -456,13 +478,18 @@ details pre { margin: 12px 0 0; white-space: pre-wrap; font: 400 13px/1.55 var(-
         <p class="eyebrow">Get it</p>
         <h2 id="get-title">On the tee in five minutes</h2>
         <ol class="steps">
-          <li><div><b>Download the installer</b><p>On the downloads page, under <b>Assets</b>, click <b>A-Squared-Golf-Setup-</b>(its version)<b>.exe</b> - not Source code.</p></div></li>
-          <li><div><b>Run it</b><p>Windows may say it doesn't know the publisher yet. Choose More info, then Run anyway. It installs for your user, with no admin needed.</p></div></li>
+          <li><div><b>Download the installer</b><p>Press <a data-goatcounter-click="download-windows-steps" data-windows-installer href="https://github.com/apashton/Golf-Sim-releases/releases/latest">Download for Windows</a>: the installer, <b>A-Squared-Golf-Setup-</b>(its version)<b>.exe</b>, downloads straight away<span data-windows-version></span>. If your browser asks, choose Keep. (If the downloads page opens instead, click that file under <b>Assets</b> - not Source code.)</p></div></li>
+          <li><div><b>Run it</b><p>A² Golf is new, so Windows doesn't know its publisher yet and shows a blue box. Press <b>More info</b>, then <b>Run anyway</b>. It installs for your user, with no admin needed.</p>
+            <div class="warn">
+              <figure><div class="ss" aria-hidden="true"><b>Windows protected your PC</b><span>Microsoft Defender SmartScreen prevented an unrecognised app from starting. Running this app might put your PC at risk.</span><span class="ss-link press">More info</span><span class="ss-buttons"><span>Don't run</span></span></div><figcaption>1. Press <b>More info</b>.</figcaption></figure>
+              <figure><div class="ss" aria-hidden="true"><b>Windows protected your PC</b><dl><dt>App:</dt><dd>A-Squared-Golf-Setup-(version).exe</dd><dt>Publisher:</dt><dd>Unknown publisher</dd></dl><span class="ss-buttons"><span class="press">Run anyway</span><span>Don't run</span></span></div><figcaption>2. Check it's <b>A-Squared-Golf-Setup</b>, then press <b>Run anyway</b>.</figcaption></figure>
+            </div>
+            <p class="small">Drawn here as Windows shows it; yours may look a little different.</p></div></li>
           <li><div><b>Hit a shot</b><p>With a launch monitor, the welcome screen checks it's talking. Without one, swing with a game controller's right stick, or turn on the mouse swing (Settings, Mouse swing). From then on A² Golf keeps itself up to date.</p></div></li>
         </ol>
         <div class="android" id="android">
           <h3>On an Android phone</h3>
-          <p>A² Golf on your phone, swung with a finger: rounds, the range and the greens, and online games with friends on their phones and PCs - and with the launch monitor A² Golf was built for, over Bluetooth. It's a test version, installed from the file rather than the Play Store.</p>
+          <p>A² Golf on your phone, swung with a finger: rounds, the range and the greens, and online games with friends on their phones and PCs - and with the launch monitor A² Golf was built for, over Bluetooth. It's installed from the file rather than the Play Store.</p>
           <ol class="android-steps">
             <li>On the phone, tap <b>Download for Android</b> below.</li>
             <li>Open the downloaded file. Android asks to allow your browser to install apps: allow it, then tap Install. If Play Protect says it doesn't know the app, choose More details, then Install anyway.</li>
@@ -472,7 +499,7 @@ details pre { margin: 12px 0 0; white-space: pre-wrap; font: 400 13px/1.55 var(-
         </div>
         <div class="android" id="browser">
           <h3>In a browser</h3>
-          <p>Nothing to install: A² Golf in Safari or Chrome on an iPhone, an Android phone or a computer, swung with a finger, the mouse or a controller. Rounds, the range and the greens, and online games with friends on their phones and PCs. It's a test version.</p>
+          <p>Nothing to install: A² Golf in Safari or Chrome on an iPhone, an Android phone or a computer, swung with a finger, the mouse or a controller. Rounds, the range and the greens, and online games with friends on their phones and PCs.</p>
           <ol class="android-steps">
             <li>Tap <b>Play in your browser</b> below.</li>
             <li>On an iPhone, tap Share, then Add to Home Screen: it gets its own icon, opens on the whole screen and keeps your rounds.</li>
@@ -507,11 +534,30 @@ details pre { margin: 12px 0 0; white-space: pre-wrap; font: 400 13px/1.55 var(-
     </div>
   </section>
 
+  <section id="questions" aria-labelledby="questions-title">
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow">Before you start</p>
+        <h2 id="questions-title">Questions people ask</h2>
+      </div>
+      <div class="faq">
+        <details><summary>What does it cost?</summary><p>Nothing: A² Golf is free to play, premium features included. The features marked <span class="premium">Premium</span> - online games with friends, playing together as one team, and the Tour - are the ones that cost us to run every month, on the servers that carry each shot between players. They're included for everyone today. If they're ever charged for, it's planned mainly to cover those running costs.</p></details>
+        <details><summary>What do I need?</summary><p>A Windows 10 or 11 PC (what it needs is under <a href="#needs-title">What your PC needs</a>), an Android phone, or a browser on anything, iPhones too. A launch monitor is up to you: the whole game plays without one.</p></details>
+        <details><summary>Does it work with my launch monitor?</summary><p>A² Golf was built for one launch monitor, which it connects to by itself over Bluetooth. Most others can play too: they send their shots through their own software or a community connector, and A² Golf answers it. Pick yours in Settings and its steps show underneath. A few don't send shots in a form A² Golf can read yet, so ask on <a href="#clubhouse">Discord</a> before you count on yours.</p></details>
+        <details><summary>I haven't got a launch monitor. Can I still play?</summary><ul><li>On a phone or in a browser: swing with a finger on the swing pad, pull back and push through.</li><li>On a PC: a game controller's right stick, or the mouse (turn on Settings, Mouse swing).</li><li>Pick your level, Beginner to Tour. These swings have a Tour card of their own and never mix with a launch monitor's stats.</li></ul></details>
+        <details><summary>Why does it ask me to sign in?</summary><p>So your rounds, stats, Tour card and online games are kept under your name. Sign in with an email and a password, or Continue with Google; if Google says access is blocked, use an email instead. Friends and children play as players on your PC without an account of their own.</p></details>
+        <details><summary>How does it update?</summary><ul><li>Windows: it keeps itself up to date.</li><li>Android: the app says when a newer version is out. Download it the same way and it installs over the top, keeping your rounds.</li><li>In a browser: it's always the newest.</li></ul></details>
+        <details><summary>Something's wrong, or I've an idea. Where do I say?</summary><p>On <a href="#clubhouse">Discord</a>, where the people making the game are, or on the <a href="https://github.com/apashton/Golf-Sim-releases/issues">support page</a>.</p></details>
+        <details><summary>What does it keep about me?</summary><p>No adverts, and nothing about you is sold or shared. Your shots, stats, recordings and courses stay on your own device (and in your own Google Drive, if you choose). It sends something over the internet only when you use a feature that needs to: the <a href="privacy.html">privacy notice</a> lists each one.</p></details>
+      </div>
+    </div>
+  </section>
+
   <section class="last" aria-labelledby="last-title" style="padding-block: clamp(44px, 6vw, 72px)">
     <div class="wrap">
       <h2 id="last-title">Ready to <span>tee off?</span></h2>
       <div class="cta">
-        <a data-goatcounter-click="download-windows-end" class="btn btn-go" href="https://github.com/apashton/Golf-Sim-releases/releases/latest">Download for Windows</a>
+        <a data-goatcounter-click="download-windows-end" data-windows-installer class="btn btn-go" href="https://github.com/apashton/Golf-Sim-releases/releases/latest">Download for Windows</a>
         <a data-goatcounter-click="download-android-end" class="btn btn-quiet" href="https://github.com/apashton/Golf-Sim-releases/releases/latest/download/A-Squared-Golf-Android.apk">Download for Android</a>
         <a data-goatcounter-click="play-web-end" class="btn btn-quiet" href="https://a2golf-relay.rougelinks.workers.dev/">Play in your browser</a>
       </div>
@@ -792,6 +838,24 @@ All rights reserved.<!-- /legal --></pre></details>
     gc.src = "https://gc.zgo.at/count.js";
     gc.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`;
     document.body.append(gc);
+  }
+  // The Windows buttons get the installer itself: the newest stable
+  // release's A-Squared-Golf-Setup-(version).exe, asked of GitHub's API as
+  // the page opens. If GitHub doesn't answer, they stay on the releases page.
+  const pickInstaller = (release) => {
+    const a = (release && release.assets || []).find((x) => /^A-Squared-Golf-Setup-[\d.]+\.exe$/.test(x.name));
+    return a ? { url: a.browser_download_url, version: a.name.slice(21, -4) } : null;
+  };
+  if (location.protocol.startsWith("http")) {
+    fetch("https://api.github.com/repos/apashton/Golf-Sim-releases/releases/latest")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((release) => {
+        const got = pickInstaller(release);
+        if (!got) return;
+        for (const a of document.querySelectorAll("a[data-windows-installer]")) a.href = got.url;
+        for (const el of document.querySelectorAll("[data-windows-version]")) el.textContent = ` (version ${got.version})`;
+      })
+      .catch(() => {});
   }
   const t = document.getElementById("trailer");
   if (TRAILER_URL) { t.href = TRAILER_URL; t.hidden = false; }
