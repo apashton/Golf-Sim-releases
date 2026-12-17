@@ -1,0 +1,285 @@
+{
+  "about": "What the sessions ask the owner to try in A² Golf Beta: shown only there (Settings - System - Things to try in the Beta), each marked fine or not right with a few words, and sent to Claude as a report. Add one with each change worth trying at the bay: an id of its own (lower case and dashes), the date, its area (group: one of GROUPS in sim/betachecks.mjs), where to try it (device: pc for the PC Beta, apk for the Beta APK, both, or web), which change it is for (from) and the ask in a player's words - what to do and what to look for. It leaves the file once the owner has marked it and a session has read the result. docs/BETA-INSTALL.md.",
+  "checks": [
+    {
+      "id": "bush-see-through",
+      "added": "2026-12-13",
+      "group": "Course look",
+      "device": "pc",
+      "from": "Bushes see-through round the ball",
+      "ask": "Put a ball in a bush (a test shot into the rough beside the woods, or a real one). Behind the ball, the bush should turn mostly see-through, a faint ghost of itself, so you can see the green and the shot past it; press S to look from the ball and it should be the same. Trees above it and things past it should look as normal. Say if the bush still blocks the view, or if it flickers or looks wrong as you turn the aim. Then walk the camera right up to a bush (or stand in one): its leaves should look small and fine, not blocky."
+    },
+    {
+      "id": "welcome-how-youll-play",
+      "added": "2026-12-13",
+      "group": "Controls",
+      "device": "pc",
+      "from": "The welcome asks how you'll play",
+      "ask": "Press W to bring up the welcome. Its first step should now be 'How you'll play' with three choices: Launch monitor, Mouse and Game controller. Press Mouse: the swing pad should appear at the side, a line should say how to swing, and the top bar should say Mouse swing. Press Launch monitor again: the swing pad should go and the Omni's connection line come back. Say if anything's unclear, or if the Omni didn't connect as usual afterwards."
+    },
+    {
+      "id": "signin-card-email-first",
+      "added": "2026-12-13",
+      "group": "Setting up",
+      "device": "web",
+      "from": "The sign-in card for new players",
+      "ask": "On a phone or a computer that's never played, open the web version in a private window. The card should start with 'Play as a guest', then the email and password, then 'Or with Google:' and Google's button, with a line under it saying to use your email if Google says access is blocked. Press Play as a guest: you should be straight into the game. Open Online (or the Tour): it should ask you to sign in first. Close the window, open the web version again in the same window: no card this time. Say if anything reads oddly or is in the wrong place."
+    },
+    {
+      "id": "ground-under-trees",
+      "added": "2026-12-13",
+      "group": "Course look",
+      "device": "pc",
+      "from": "The ground under the trees",
+      "ask": "Play Arrowmill Park's 16th and Watling Pines' 1st, and look into the trees beside you. Under the broadleaf trees the ground should be fallen leaves with a few muddy patches, under the pines brown needles, with thin grass, ferns, brambles and small bushes here and there. A tree standing by itself should have good grass right up to a small worn patch round its base. Then put a ball in the trees: you should see it clearly, with nothing growing over it. Say if any of it looks wrong, or if the picture is less smooth than it was."
+    },
+    {
+      "id": "far-chestnut-candles",
+      "added": "2026-12-13",
+      "group": "Course look",
+      "device": "pc",
+      "from": "Horse chestnuts in the far woods",
+      "ask": "Play Golf Sim Links' 5th and look into the woods to the left of the green: the horse chestnuts' flowers there should be slim cream spikes that come to a point, like the ones on a chestnut beside the hole, never small white squares."
+    },
+    {
+      "id": "far-birches-open",
+      "added": "2026-12-12",
+      "group": "Course look",
+      "device": "pc",
+      "from": "Silver birches in the far woods",
+      "ask": "Play Golf Sim Links' 5th and look past the green into the woods: the silver birches there should look like the ones beside the hole, light open crowns on white trunks and branches, never a solid green blob that seems to float above its trunk."
+    },
+    {
+      "id": "my-stats-one-source",
+      "added": "2026-12-11",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "from": "My stats from one source, the launch monitor's",
+      "ask": "Hit a few shots with the Omni and a few on the swing pad with the mouse (or a controller), then open My stats: it should open on Launch monitor, every figure from the Omni's shots alone, with a line under the bar saying how many shots from the others aren't counted. Under From, press Mouse (or Controller): only those shots, with carries and spreads of their own. And do your Omni figures from before this version look as they did?"
+    },
+    {
+      "id": "practice-plan-sign-off",
+      "added": "2026-12-10",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "from": "the practice plan as a game to play and sign off",
+      "ask": "On Practice's page, press Start on your plan's Next session and hit its ten shots: a scoreboard should stay up beside the picture with each shot's points and the running score - on the command centre too. After the tenth shot, press Sign it off: is the session ticked on Practice's page, and has your plan moved on to the next one?"
+    },
+    {
+      "id": "beta-install-switch",
+      "added": "2026-12-10",
+      "group": "Setting up",
+      "device": "pc",
+      "from": "the beta install",
+      "ask": "With both apps installed, press Switch to A² Golf under Settings - System - Updates: the Beta closes and A² Golf opens with its own settings and the Omni working; switch back the same way. (A PC with only one of them shouldn't show the button.)"
+    },
+    {
+      "id": "round-card-comes-back",
+      "added": "2026-12-10",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "from": "the round card that can't be lost",
+      "ask": "After a round, close the round card. Are Round card, Watch highlights, Watch every shot and Keep highlights in the course panel (and the command centre's heading)? Watch the highlights from there, then press Keep highlights: are they in your clips folder's highlights folder?"
+    },
+    {
+      "id": "highlights-have-sound",
+      "added": "2026-12-10",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "from": "sound in the shots' videos",
+      "ask": "Watch the highlights after a round: can you hear each shot - the strike, the landing, the cheer for a holed putt - at about the game's usual volume? And does the kept 00 All the highlights video have sound when you open it from the clips folder?"
+    },
+    {
+      "id": "highlights-in-recording",
+      "added": "2026-12-10",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "from": "the highlights in a recording",
+      "ask": "With a recording running, finish a round and watch the highlights. In the recording afterwards: does it switch to the Highlights scene, show each shot's video with its name and sound, then go back to the scorecard scene? Try picking another layout for Round highlights on the Recording panel's Scenes page."
+    },
+    {
+      "id": "sea-holes-built-ahead",
+      "added": "2026-12-12",
+      "group": "Speed and loading",
+      "device": "pc",
+      "from": "holes by the sea built while you play",
+      "ask": "With a recording on, play a quick nine on Sea Links. Does each new hole come straight up after the scorecard, or is there still a loading card on most holes? Send a report at the end either way."
+    },
+    {
+      "id": "swing-while-loading",
+      "added": "2026-12-12",
+      "group": "Speed and loading",
+      "device": "pc",
+      "from": "a swing while a hole loads isn't counted",
+      "ask": "While a loading card is up for a hole, take a swing. It should say the shot wasn't played, and the hole should start from the tee with no strokes when it comes up. Is your score on that hole right?"
+    },
+    {
+      "id": "red-tees-par3",
+      "added": "2026-12-12",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "from": "red tees on long par 3s",
+      "ask": "Play Sea Links from the red tees. The 8th should now be around 170 yards from the reds, not 203. Do the reds' par 3s feel about right for a forward tee?"
+    },
+    {
+      "id": "every-shot-plays-again",
+      "added": "2026-12-12",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "from": "Watch every shot says why it stops",
+      "ask": "Finish a quick nine and press Watch every shot on the round card. Does every shot play, one after another? If it doesn't, what message comes up when the card comes back? Send a report straight after - it now says what happened to the shot videos."
+    },
+    {
+      "id": "trees-leaves-and-crowns",
+      "added": "2026-12-12",
+      "group": "Course look",
+      "device": "pc",
+      "from": "Trees: leaves their own size, no plain crowns, poplars and horse chestnuts redone",
+      "ask": "Play a few holes with big trees and look at them from the tee and close up: a tall holly, spruce, birch or poplar should have leaves no bigger than a small one's; no tree, near or far down the hole, should show a plain green crown between its leaves; poplars should be one uneven column, not a stack of balls; a horse chestnut in flower should be speckled with small white candles among its leaves. Say if any tree now looks thin or see-through."
+    },
+    {
+      "id": "trees-bush-birch-scots",
+      "added": "2026-12-12",
+      "group": "Course look",
+      "device": "pc",
+      "from": "Trees: bushes, birches and Scots pines",
+      "ask": "Find some bushes, birches and Scots pines (heathland holes have all three) and look at them from the tee and close up: a bush should look like a mass of leaves, not a ball of flat cards with gaps between; a birch's crown should be full rather than thin; and the flat-topped Scots pines should look like different trees - one broad and flat, one with a low layer down one side, one with a second small head, one taller and stepped. Say if any looks odd, like a layer floating off its trunk."
+    },
+    {
+      "id": "strike-on-time",
+      "added": "2026-12-12",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "from": "Strikes and the cup heard as they happen",
+      "ask": "Turn on Club strike sound (Settings, Sound) and hit a few putts and chips on the practice greens: the tock should come the moment the ball leaves, never a beat after, and the rattle into the cup as it drops. Then turn the strike sound back off if you play with it off."
+    },
+    {
+      "id": "no-ghost-tree-9th-tee",
+      "added": "2026-12-13",
+      "group": "Course look",
+      "device": "pc",
+      "from": "Leaves close to the camera drawn solid, and no tree over the camera at a tee",
+      "ask": "Play Arrowmill Park's 9th from the tee you used before and stand at address with the driver. The dotted, ghostly shape over the fairway on the left that faded in and out should be gone, with no leaves hanging in front of the view at all. Then look from the 1st and 7th tees, where the background looked grey and odd: say if it still does. Anywhere else, say if any leaves close by still speckle or flicker."
+    },
+    {
+      "id": "bunkers-cut-in",
+      "added": "2026-12-16",
+      "group": "Bunkers",
+      "device": "pc",
+      "from": "Bunkers with a real edge, raked sand, and more natural colours",
+      "ask": "Play a hole with bunkers on Saltpine Links or Watling Pines, then the 3rd at Auld Grey Links, and stand in one or two. The sand should have a clean edge with grass hanging over it, and no sliver of sky or stray line where a wall ends or two bunkers meet: say which hole if you see one. Then look at a green from the fairway on the projector: is the colour right there, or still too bright or too grey?"
+    },
+    {
+      "id": "walls-and-paths",
+      "added": "2026-12-16",
+      "group": "Bunkers",
+      "device": "pc",
+      "from": "Walled bunkers with gentle ends, and new paths",
+      "ask": "Find a bunker with one steep wall (the 2nd or 3rd at Auld Grey Links, or the 9th at Saltpine Links) and look at where the wall ends: it should come down gently to the sand, with no odd shadow or bright line at its foot. Then follow a cart path on Golf Sim Links and a walked one on Saltpine Links or Links by the Sea from the green to the next tee: do they go where you would, and do they look worn in rather than drawn on? Say the hole if one looks wrong."
+    },
+    {
+      "id": "quicker-start",
+      "added": "2026-12-15",
+      "group": "Speed and loading",
+      "device": "pc",
+      "from": "Quicker start-up (far grass tufts)",
+      "ask": "Close the Beta and start it again twice, timing from the click to the home screen. On the GTX 1070 PC the second and later starts should now be about 10 to 12 seconds, not about 20. Then play a hole with long grass on Medium: the far tufts of grass should look just as before (same colours, stripes on the fairway and tee clumps, straw on links rough). Say the times, and anything that looks different."
+    },
+    {
+      "id": "own-holes-folder",
+      "added": "2026-12-15",
+      "group": "Setting up",
+      "device": "pc",
+      "from": "Each app keeps its own holes",
+      "ask": "With A² Golf and the Beta both set to keep holes on D:, play a hole in the Beta, then the same hole in A² Golf, then go back to the Beta and play it again. The Beta's second visit should load as quickly as a hole played before, not build again (Settings, Graphics, Holes kept in should show a 'Golf Sim Beta' folder inside your D: one). Say if a hole you'd played was built from scratch again."
+    },
+    {
+      "id": "cheaper-ponds",
+      "added": "2026-12-15",
+      "group": "Speed and loading",
+      "device": "pc",
+      "from": "Cheaper pond reflections on Medium",
+      "ask": "On Medium, stand on a tee with a pond in view (Arrowmill Park's 9th) with the frame rate showing (Shift + F). It should run noticeably more smoothly than before. Look at the pond: the trees on its banks should still stand upside down in it, as sharp as before or nearly. Swing the view slowly and hit a shot over it: say if the reflection lags behind, jumps, or looks blurrier."
+    },
+    {
+      "id": "kept-holes-reused",
+      "added": "2026-12-15",
+      "group": "Speed and loading",
+      "device": "pc",
+      "from": "Kept holes reused more often",
+      "ask": "Play the first hole of Watling Pines on Standard, quit the game, start it again and play the same hole: it should load noticeably quicker the second time (about 10 seconds rather than 15 or more). Then try it once more on another day or after a round at a different time of day: still quick. Say the times if one is slow."
+    },
+    {
+      "id": "cheaper-hole-grass",
+      "added": "2026-12-15",
+      "group": "Speed and loading",
+      "device": "pc",
+      "from": "Cheaper grass across the hole on Medium",
+      "ask": "On Medium, stand on Watling Pines' 1st tee with the frame rate showing (Shift + F): it should be noticeably smoother than before. Look closely at the blades of grass on the tee, the fairway and the rough: same colours as before, the fairway's mowing stripes running on through them, the wind's waves passing over. Say if any grass looks a different colour, black, flickers, or lags as the camera moves."
+    },
+    {
+      "id": "cheaper-ground",
+      "added": "2026-12-16",
+      "group": "Speed and loading",
+      "device": "pc",
+      "from": "Cheaper ground on every course",
+      "ask": "On Medium, stand on Arrowmill Park's 9th tee and Watling Pines' 1st tee with the frame rate showing (Shift + F): both should be a few frames a second smoother than before. Look over the fairway, the tee, the fringe and green, the deep rough and the bunkers: the same colours and the same speckle as before. Say if any of them looks flat, blotchy, a different colour, or if a bunker's edge flickers."
+    },
+    {
+      "id": "touch-swing-kinder",
+      "added": "2026-12-17",
+      "group": "Controls",
+      "device": "apk",
+      "from": "Kinder touch controls",
+      "ask": "On a touch screen (the Beta phone app, or a touch screen on the PC), hit a few drives and irons with your finger on the swing pad at Pro, then at Amateur. A finger that comes back up a little off the line, or leans a little, should still go fairly straight; only a clear wander should hook or slice. On the phone the pad should feel wider. Say if it's now too easy, still too harsh, or about right, and at which level."
+    },
+    {
+      "id": "cart-keeps-to-paths",
+      "added": "2026-12-17",
+      "group": "Carts and paths",
+      "device": "pc",
+      "from": "The cart keeps to the cart paths",
+      "ask": "Play a few holes with the cart ride on (Arrowmill Park's 7th to 8th, and Watling Pines' 6th to 7th and 16th to 17th are good ones), and choose Watch the drive. Where there's a cart path towards the next tee, the cart should get onto it and stay on it round its bends all the way, not cut across the grass inside a corner or wander off beside it, and it should park by the tee. Say which hole if it still leaves a path it could have kept to, or takes a strange line."
+    },
+    {
+      "id": "worn-ground-varies",
+      "added": "2026-12-17",
+      "group": "Course look",
+      "device": "pc",
+      "from": "Worn ground under trees, narrower and varied",
+      "ask": "Play Arrowmill Park's 6th and look along the line of trees on the right. The brown worn ground under them should be narrower than before and come and go: wider under some trees, hardly any under others, with wavy edges rather than one even strip. A tree by itself should have a worn patch at its foot that's bigger or smaller from tree to tree. Say if it still looks like one even band, or if it's now too little."
+    },
+    {
+      "id": "far-tuft-shadows",
+      "added": "2026-12-16",
+      "group": "Speed and loading",
+      "device": "pc",
+      "from": "Plain shadows on far grass tufts on Medium",
+      "ask": "On Medium, stand on Arrowmill Park's 9th tee with the frame rate showing (Shift + F): a couple of frames a second smoother than before. Look at the far rough along the tree lines, in the trees' shade: the tufts there should look as they did, at most a touch crisper-edged in the shade. Look at the trees' leaves close up and far off too: just as before. Say if the far rough looks blotchy or speckled, or any leaves look different."
+    },
+    {
+      "id": "pond-reflection-window",
+      "added": "2026-12-17",
+      "group": "Speed and loading",
+      "device": "pc",
+      "from": "Ponds' reflections and trees drawn quicker on Medium",
+      "ask": "On Medium, stand on Arrowmill Park's 9th tee with the frame rate showing (Shift + F): a few frames a second smoother than before. Look at the pond's reflection of the trees, also while it ripples in a breeze and as a ball flies past: the whole reflection should be there, with no edges cut off, no strip missing at its sides, and no flicker. Say if any part of the reflection is cut short, or the trees look different."
+    },
+    {
+      "id": "bunkers-joined",
+      "added": "2026-12-17",
+      "group": "Bunkers",
+      "device": "both",
+      "from": "Bunkers that run into each other made one",
+      "ask": "Play Nine Oaks or Golf Sim Links (or Hillside Park on the Tour) and look at bunkers that run into each other, such as greenside pairs. Each pair or cluster should now be one bunker: one sand, the edge curving smoothly round where they meet, no sharp point of grass poking in, and no lines, streaks or flicker across the sand where one used to cross the other. Try it on the phone too if you can. Say if any still look like two, if an edge looks too blobby, or if a ball in the curve where they meet doesn't play as sand."
+    },
+    {
+      "id": "designer-bunker-gap",
+      "added": "2026-12-17",
+      "group": "Bunkers",
+      "device": "pc",
+      "from": "The hole builder asks before bunkers join",
+      "ask": "In the hole builder's Bunkers tool, drag a bunker into another one, and add a new bunker on top of one. Each time it should ask whether to join them or leave a gap. Join them should make one bunker; Leave a gap should move it just clear, with a strip of grass between. Say if it asks when it shouldn't, or the gap is too big or too small."
+    }
+  ]
+}
