@@ -1,0 +1,877 @@
+{
+  "about": "What the sessions ask the owner to try in A² Golf Beta: shown only there (Settings - System - Things to try in the Beta), each marked fine or not right with a few words, and sent to Claude as a report. Add one with each change worth trying at the bay: an id of its own (lower case and dashes), the date, its area (group: one of GROUPS in sim/betachecks.mjs), where to try it (device: pc for the PC Beta, apk for the Beta APK, both, or web), a one-line ask (short, what to do and what to see), where it takes you (go: a course's hole {course, hole, fps, graphics}, the hole builder {designer, hole} or a mode {mode}, or none), which change it is for (from) and the ask in a player's words - what to do and what to look for. It leaves the file once the owner has marked it and a session has read the result. docs/BETA-INSTALL.md.",
+  "checks": [
+    {
+      "id": "last-one-holing-page",
+      "added": "2026-12-21",
+      "group": "Setting up",
+      "device": "pc",
+      "short": "From Home, press Last One Holing under Play: its own page should open with the course, the settings, Start for on your own and Make a room or Join for friends.",
+      "from": "Last One Holing easy to find",
+      "ask": "Open Home. Under Play there should be a Last One Holing button (and it should be in Play's page under On your own, and in the Play list at the top, Shift + P). Press it: a page of its own should open where Home was, with the course and Change, the five settings, Start for playing on your own, and Make a room or a code to Join for friends. Change the course and a setting: the page should stay up and show them. Press Start: the game should begin. Say if anything is hard to find or the page covers something."
+    },
+    {
+      "id": "drawer-opens-from-home",
+      "added": "2026-12-21",
+      "group": "Setting up",
+      "device": "pc",
+      "short": "With the screens separate, open Play's page and press Bay season, then Bay ladder: the drawer down the left should open at each one.",
+      "from": "Drawer opens from Home",
+      "ask": "With the screens separate (the command centre), open Home, then Play's page. Press Bay season's Open (or Start one): the drawer down the left should slide out at the Course box, showing the bay season. Close it, then do the same with Bay ladder and With friends here. Before this, the drawer stayed shut and nothing seemed to happen. Say if any of them still opens nothing."
+    },
+    {
+      "id": "picker-bring-in",
+      "added": "2026-12-21",
+      "group": "Setting up",
+      "device": "pc",
+      "short": "Press O to choose a course: at its foot, Friend's course, From a file and Google Drive should be there to bring a course in.",
+      "from": "Friend's course in the course picker",
+      "ask": "Press O (or Choose a course on Home). At the foot of the course picker, under the ways to make one, there should be a line Or bring one in: Friend's course..., From a file... and Google Drive.... Press Friend's course: the box for a friend's code should open, as it did from the course panel's folded tools. Say if any of them does nothing."
+    },
+    {
+      "id": "web-guest-offline-only",
+      "added": "2026-12-19",
+      "group": "Setting up",
+      "device": "web",
+      "short": "In the web version as a guest, play a hole, then open Online, the Tour and Share: each should ask you to sign in first, and none go ahead until you do.",
+      "from": "Guests play on their own; online needs a sign-in",
+      "ask": "In the web version in a private window, press Play as a guest. Play a hole or hit a few on the range: that should all work. Then try each online thing: Online, the Tour, Course then Share or Friend's course, and a ladder's Live game. Each should bring up a card asking you to sign in (saying why), and none should go ahead until you do. Sign in, and they should all work. Say if any let a guest through."
+    },
+    {
+      "id": "loading-sign",
+      "added": "2026-12-18",
+      "group": "Speed and loading",
+      "device": "pc",
+      "short": "Play the 1st and stand over the ball for the 2nd shot: when the frame rate dips to about 30, a line under it should say \"Loading the next hole\" with a turning symbol, and go once it's back up.",
+      "go": {
+        "course": "arrowmill-park",
+        "hole": 1,
+        "fps": true
+      },
+      "from": "Loading sign under the frame rate",
+      "ask": "With the frame rate showing, play a shot and wait over the ball for the next one. When the number drops to around 30, a line under it should read \"Loading the next hole\" (or \"Getting the next shot ready\") with a little symbol turning, and it should go a second or so after the frame rate climbs back. It should never show while the ball is in the air. Say if it shows when nothing is dipping, or the frame rate dips with no line under it."
+    },
+    {
+      "id": "recording-lighter",
+      "added": "2026-12-18",
+      "group": "Speed and loading",
+      "device": "pc",
+      "short": "Record a scene for a few shots on the 1st: the game should stay smoother than before while recording, and the video's boxes of words look just as they did.",
+      "go": {
+        "course": "arrowmill-park",
+        "hole": 1
+      },
+      "from": "Lighter recording",
+      "ask": "Start a recording of a scene (your usual one, 1080p at 60) and play a few shots. While it records, the ball's flight should be smoother than in the last Beta (fewer stutters). Afterwards watch the recording: the shot's numbers, the player and the hole boxes should look exactly as before and change when they should (new numbers after each shot, fading in and out as they did). Say if a box is missing, out of date, or flickers."
+    },
+    {
+      "id": "control-centre-strip",
+      "added": "2026-12-18",
+      "group": "Controls",
+      "device": "pc",
+      "short": "With the three screens, the control centre's top is now one strip: where you are, the hole, who's hitting, the club, Counts as, the launch monitor, then Record (with the room left), voice, sound, Settings and the three dots. Press each one.",
+      "go": {
+        "course": "watling-pines",
+        "hole": 1
+      },
+      "from": "The control centre's strip along the top",
+      "ask": "With the screens separate, look at the top of the control centre. It should be one strip across the whole width (two lines on a narrow window): the A² mark (Home, with a number when the Tour or online has something waiting for you), where you are (click it, or press Shift + P, for Play's and Practice's lists), the hole with its par and length, who's hitting, the club, Counts as (Shift + R), the launch monitor (amber when it isn't connected; click it for its settings), and at the right Record with the room there is for recording, the microphone, sound, Settings and the three dots (Arrange, and power). Press each one and check it does what it says. Start and stop a recording: the pill should go red with the time, the scene and the minutes left. The Tour and Online aren't in the strip any more: they're on Home. Say if anything overlaps, is cut off, or a box sits under the strip."
+    },
+    {
+      "id": "scrub-see-through",
+      "added": "2026-12-17",
+      "group": "Course look",
+      "device": "pc",
+      "short": "On Arrowmill Park's 6th, with the ball in the rough by the thicket and the camera in the scrub: the scrub should stay plain to see but thinned, with a clear window round the ball so you can see it and its lie, and the hole through the scrub (press S and D too).",
+      "go": {
+        "course": "arrowmill-park",
+        "hole": 6
+      },
+      "from": "Bushes and thicket scrub see-through round the ball",
+      "ask": "On Arrowmill Park or Watling Pines, put a ball in the rough right beside a thicket of scrub, so the camera behind the ball is in the scrub, and also put one in a single bush. While you line up the shot, the scrub or bush between you and the ball, and just past it, should thin out but stay plain to see, with a clear window right round the ball so you can see the ball and how it lies, and the green and the shot past it through the thinned leaves; press S to look from the ball, and D to look down on it, and it should be the same. Trees above and the scrub further off should look as normal. Say which hole if the scrub or a bush still blocks the view or is too faint to tell it is there, if the window round the ball is too big or too small, or if it flickers as you turn the aim."
+    },
+    {
+      "id": "welcome-how-youll-play",
+      "added": "2026-12-13",
+      "group": "Controls",
+      "device": "pc",
+      "short": "Press W: the welcome should start with How you'll play. Try Mouse (the swing pad appears), then Launch monitor again.",
+      "from": "The welcome asks how you'll play",
+      "ask": "Press W to bring up the welcome. Its first step should now be 'How you'll play' with three choices: Launch monitor, Mouse and Game controller. Press Mouse: the swing pad should appear at the side, a line should say how to swing, and the top bar should say Mouse swing. Press Launch monitor again: the swing pad should go and the Omni's connection line come back. Say if anything's unclear, or if the Omni didn't connect as usual afterwards."
+    },
+    {
+      "id": "signin-card-email-first",
+      "added": "2026-12-13",
+      "group": "Setting up",
+      "device": "web",
+      "short": "On the web version in a private window: Play as a guest first, then email, then Google. Guest play goes straight in.",
+      "from": "The sign-in card for new players",
+      "ask": "On a phone or a computer that's never played, open the web version in a private window. The card should start with 'Play as a guest', then the email and password, then 'Or with Google:' and Google's button, with a line under it saying to use your email if Google says access is blocked. Press Play as a guest: you should be straight into the game. Open Online (or the Tour): it should ask you to sign in first. Close the window, open the web version again in the same window: no card this time. Say if anything reads oddly or is in the wrong place."
+    },
+    {
+      "id": "ground-under-trees",
+      "added": "2026-12-13",
+      "group": "Course look",
+      "device": "pc",
+      "short": "Look into the trees: leaves and mud under broadleaves, needles under pines, thin grass and ferns. A ball in there stays easy to see.",
+      "go": {
+        "course": "arrowmill-park",
+        "hole": 16
+      },
+      "from": "The ground under the trees",
+      "ask": "Play Arrowmill Park's 16th and Watling Pines' 1st, and look into the trees beside you. Under the broadleaf trees the ground should be fallen leaves with a few muddy patches, under the pines brown needles, with thin grass, ferns, brambles and small bushes here and there. A tree standing by itself should have good grass right up to a small worn patch round its base. Then put a ball in the trees: you should see it clearly, with nothing growing over it. Say if any of it looks wrong, or if the picture is less smooth than it was."
+    },
+    {
+      "id": "far-chestnut-candles",
+      "added": "2026-12-13",
+      "group": "Course look",
+      "device": "pc",
+      "short": "Look into the woods left of the green: the horse chestnuts' flowers are slim pointed spikes, never white squares.",
+      "go": {
+        "course": "golf-sim-links",
+        "hole": 5
+      },
+      "from": "Horse chestnuts in the far woods",
+      "ask": "Play Golf Sim Links' 5th and look into the woods to the left of the green: the horse chestnuts' flowers there should be slim cream spikes that come to a point, like the ones on a chestnut beside the hole, never small white squares."
+    },
+    {
+      "id": "far-birches-open",
+      "added": "2026-12-12",
+      "group": "Course look",
+      "device": "pc",
+      "short": "Look past the green into the woods: the birches have light open crowns on white trunks, no green blob floating over a trunk.",
+      "go": {
+        "course": "golf-sim-links",
+        "hole": 5
+      },
+      "from": "Silver birches in the far woods",
+      "ask": "Play Golf Sim Links' 5th and look past the green into the woods: the silver birches there should look like the ones beside the hole, light open crowns on white trunks and branches, never a solid green blob that seems to float above its trunk."
+    },
+    {
+      "id": "my-stats-one-source",
+      "added": "2026-12-11",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "Hit a few with the Omni and a few with the mouse, then open My stats: it opens on Launch monitor, Omni shots only.",
+      "go": {
+        "mode": "range"
+      },
+      "from": "My stats from one source, the launch monitor's",
+      "ask": "Hit a few shots with the Omni and a few on the swing pad with the mouse (or a controller), then open My stats: it should open on Launch monitor, every figure from the Omni's shots alone, with a line under the bar saying how many shots from the others aren't counted. Under From, press Mouse (or Controller): only those shots, with carries and spreads of their own. And do your Omni figures from before this version look as they did?"
+    },
+    {
+      "id": "practice-plan-sign-off",
+      "added": "2026-12-10",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "On Practice's page, Start your plan's next session: the score stays up beside the picture, and Sign it off moves the plan on.",
+      "from": "the practice plan as a game to play and sign off",
+      "ask": "On Practice's page, press Start on your plan's Next session and hit its ten shots: a scoreboard should stay up beside the picture with each shot's points and the running score - on the command centre too. After the tenth shot, press Sign it off: is the session ticked on Practice's page, and has your plan moved on to the next one?"
+    },
+    {
+      "id": "beta-install-switch",
+      "added": "2026-12-10",
+      "group": "Setting up",
+      "device": "pc",
+      "short": "Settings, System, Updates, Switch to A² Golf: the Beta closes and A² Golf opens with the Omni working. Switch back.",
+      "from": "the beta install",
+      "ask": "With both apps installed, press Switch to A² Golf under Settings - System - Updates: the Beta closes and A² Golf opens with its own settings and the Omni working; switch back the same way. (A PC with only one of them shouldn't show the button.)"
+    },
+    {
+      "id": "round-card-comes-back",
+      "added": "2026-12-10",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "After a round, close the round card: Round card and the highlights buttons are still in the course panel.",
+      "go": {
+        "course": "golf-sim-links",
+        "hole": 9
+      },
+      "from": "the round card that can't be lost",
+      "ask": "After a round, close the round card. Are Round card, Watch highlights, Watch every shot and Keep highlights in the course panel (and the command centre's heading)? Watch the highlights from there, then press Keep highlights: are they in your clips folder's highlights folder?"
+    },
+    {
+      "id": "highlights-have-sound",
+      "added": "2026-12-10",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "Watch a round's highlights: you hear each strike, landing and holed-putt cheer at about the game's volume.",
+      "go": {
+        "course": "golf-sim-links",
+        "hole": 9
+      },
+      "from": "sound in the shots' videos",
+      "ask": "Watch the highlights after a round: can you hear each shot - the strike, the landing, the cheer for a holed putt - at about the game's usual volume? And does the kept 00 All the highlights video have sound when you open it from the clips folder?"
+    },
+    {
+      "id": "highlights-in-recording",
+      "added": "2026-12-10",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "With a recording running, finish a round and watch the highlights: the recording switches to the Highlights scene and back.",
+      "go": {
+        "course": "golf-sim-links",
+        "hole": 9
+      },
+      "from": "the highlights in a recording",
+      "ask": "With a recording running, finish a round and watch the highlights. In the recording afterwards: does it switch to the Highlights scene, show each shot's video with its name and sound, then go back to the scorecard scene? Try picking another layout for Round highlights on the Recording panel's Scenes page."
+    },
+    {
+      "id": "sea-holes-built-ahead",
+      "added": "2026-12-12",
+      "group": "Speed and loading",
+      "device": "pc",
+      "short": "With a recording on, play Sea Links: each new hole comes straight up after the scorecard, with no loading card.",
+      "go": {
+        "course": "sea-links",
+        "hole": 1
+      },
+      "from": "holes by the sea built while you play",
+      "ask": "With a recording on, play a quick nine on Sea Links. Does each new hole come straight up after the scorecard, or is there still a loading card on most holes? Send a report at the end either way."
+    },
+    {
+      "id": "swing-while-loading",
+      "added": "2026-12-12",
+      "group": "Speed and loading",
+      "device": "pc",
+      "short": "Swing while a hole's loading card is up: it says the shot wasn't played, and the hole starts from the tee with no strokes.",
+      "go": {
+        "course": "golf-sim-links",
+        "hole": 1
+      },
+      "from": "a swing while a hole loads isn't counted",
+      "ask": "While a loading card is up for a hole, take a swing. It should say the shot wasn't played, and the hole should start from the tee with no strokes when it comes up. Is your score on that hole right?"
+    },
+    {
+      "id": "red-tees-par3",
+      "added": "2026-12-12",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "From the red tees, this hole should be about 170 yards, not 203. Do the reds' par 3s feel right for a forward tee?",
+      "go": {
+        "course": "sea-links",
+        "hole": 8
+      },
+      "from": "red tees on long par 3s",
+      "ask": "Play Sea Links from the red tees. The 8th should now be around 170 yards from the reds, not 203. Do the reds' par 3s feel about right for a forward tee?"
+    },
+    {
+      "id": "every-shot-plays-again",
+      "added": "2026-12-12",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "Finish a round and press Watch every shot on the round card: every shot plays, one after another.",
+      "go": {
+        "course": "golf-sim-links",
+        "hole": 9
+      },
+      "from": "Watch every shot says why it stops",
+      "ask": "Finish a quick nine and press Watch every shot on the round card. Does every shot play, one after another? If it doesn't, what message comes up when the card comes back? Send a report straight after - it now says what happened to the shot videos."
+    },
+    {
+      "id": "trees-leaves-and-crowns",
+      "added": "2026-12-12",
+      "group": "Course look",
+      "device": "pc",
+      "short": "Big trees, from the tee and close up: small leaves, no plain green crowns, poplars one uneven column, chestnuts speckled with flowers.",
+      "go": {
+        "course": "golf-sim-links",
+        "hole": 5
+      },
+      "from": "Trees: leaves their own size, no plain crowns, poplars and horse chestnuts redone",
+      "ask": "Play a few holes with big trees and look at them from the tee and close up: a tall holly, spruce, birch or poplar should have leaves no bigger than a small one's; no tree, near or far down the hole, should show a plain green crown between its leaves; poplars should be one uneven column, not a stack of balls; a horse chestnut in flower should be speckled with small white candles among its leaves. Say if any tree now looks thin or see-through."
+    },
+    {
+      "id": "trees-bush-birch-scots",
+      "added": "2026-12-12",
+      "group": "Course look",
+      "device": "pc",
+      "short": "Bushes, birches and Scots pines: bushes a mass of leaves, birches full, each flat-topped Scots pine a different shape.",
+      "go": {
+        "course": "watling-pines",
+        "hole": 1
+      },
+      "from": "Trees: bushes, birches and Scots pines",
+      "ask": "Find some bushes, birches and Scots pines (heathland holes have all three) and look at them from the tee and close up: a bush should look like a mass of leaves, not a ball of flat cards with gaps between; a birch's crown should be full rather than thin; and the flat-topped Scots pines should look like different trees - one broad and flat, one with a low layer down one side, one with a second small head, one taller and stepped. Say if any looks odd, like a layer floating off its trunk."
+    },
+    {
+      "id": "strike-on-time",
+      "added": "2026-12-12",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "With Club strike sound on (Settings, Sound), putt and chip: the tock comes the moment the ball leaves, the rattle as it drops.",
+      "go": {
+        "mode": "putting"
+      },
+      "from": "Strikes and the cup heard as they happen",
+      "ask": "Turn on Club strike sound (Settings, Sound) and hit a few putts and chips on the practice greens: the tock should come the moment the ball leaves, never a beat after, and the rattle into the cup as it drops. Then turn the strike sound back off if you play with it off."
+    },
+    {
+      "id": "no-ghost-tree-9th-tee",
+      "added": "2026-12-13",
+      "group": "Course look",
+      "device": "pc",
+      "short": "At address with the driver: no ghostly dotted shape over the fairway on the left, and no leaves hanging in front of the view.",
+      "go": {
+        "course": "arrowmill-park",
+        "hole": 9
+      },
+      "from": "Leaves close to the camera drawn solid, and no tree over the camera at a tee",
+      "ask": "Play Arrowmill Park's 9th from the tee you used before and stand at address with the driver. The dotted, ghostly shape over the fairway on the left that faded in and out should be gone, with no leaves hanging in front of the view at all. Then look from the 1st and 7th tees, where the background looked grey and odd: say if it still does. Anywhere else, say if any leaves close by still speckle or flicker."
+    },
+    {
+      "id": "bunkers-cut-in",
+      "added": "2026-12-16",
+      "group": "Bunkers",
+      "device": "pc",
+      "short": "Stand in a bunker: a clean edge with grass over it, no sliver of sky or stray line where a wall ends or two meet.",
+      "go": {
+        "course": "auld-grey-links",
+        "hole": 3
+      },
+      "from": "Bunkers with a real edge, raked sand, and more natural colours",
+      "ask": "Play a hole with bunkers on Saltpine Links or Watling Pines, then the 3rd at Auld Grey Links, and stand in one or two. The sand should have a clean edge with grass hanging over it, and no sliver of sky or stray line where a wall ends or two bunkers meet: say which hole if you see one. Then look at a green from the fairway on the projector: is the colour right there, or still too bright or too grey?"
+    },
+    {
+      "id": "walls-and-paths",
+      "added": "2026-12-16",
+      "group": "Bunkers",
+      "device": "pc",
+      "short": "Where the steep bunker wall ends, it comes down gently to the sand, with no odd shadow or bright line at its foot.",
+      "go": {
+        "course": "auld-grey-links",
+        "hole": 2
+      },
+      "from": "Walled bunkers with gentle ends, and new paths",
+      "ask": "Find a bunker with one steep wall (the 2nd or 3rd at Auld Grey Links, or the 9th at Saltpine Links) and look at where the wall ends: it should come down gently to the sand, with no odd shadow or bright line at its foot. Then follow a cart path on Golf Sim Links and a walked one on Saltpine Links or Links by the Sea from the green to the next tee: do they go where you would, and do they look worn in rather than drawn on? Say the hole if one looks wrong."
+    },
+    {
+      "id": "quicker-start",
+      "added": "2026-12-15",
+      "group": "Speed and loading",
+      "device": "pc",
+      "short": "Close the Beta and start it twice: the second start reaches the home screen in about 10 to 12 seconds, not 20.",
+      "from": "Quicker start-up (far grass tufts)",
+      "ask": "Close the Beta and start it again twice, timing from the click to the home screen. On the GTX 1070 PC the second and later starts should now be about 10 to 12 seconds, not about 20. Then play a hole with long grass on Medium: the far tufts of grass should look just as before (same colours, stripes on the fairway and tee clumps, straw on links rough). Say the times, and anything that looks different."
+    },
+    {
+      "id": "own-holes-folder",
+      "added": "2026-12-15",
+      "group": "Setting up",
+      "device": "pc",
+      "short": "Play a hole in the Beta, the same one in A² Golf, then again in the Beta: the Beta's second visit loads quickly, not built again.",
+      "from": "Each app keeps its own holes",
+      "ask": "With A² Golf and the Beta both set to keep holes on D:, play a hole in the Beta, then the same hole in A² Golf, then go back to the Beta and play it again. The Beta's second visit should load as quickly as a hole played before, not build again (Settings, Graphics, Holes kept in should show a 'Golf Sim Beta' folder inside your D: one). Say if a hole you'd played was built from scratch again."
+    },
+    {
+      "id": "cheaper-ponds",
+      "added": "2026-12-15",
+      "group": "Speed and loading",
+      "device": "pc",
+      "short": "On Medium: smoother than before, and the trees on the banks still stand upside down in the pond, sharp, with no lag as you turn.",
+      "go": {
+        "course": "arrowmill-park",
+        "hole": 9,
+        "fps": true,
+        "graphics": "ultra"
+      },
+      "from": "Cheaper pond reflections on Medium",
+      "ask": "On Medium, stand on a tee with a pond in view (Arrowmill Park's 9th) with the frame rate showing (Shift + F). It should run noticeably more smoothly than before. Look at the pond: the trees on its banks should still stand upside down in it, as sharp as before or nearly. Swing the view slowly and hit a shot over it: say if the reflection lags behind, jumps, or looks blurrier."
+    },
+    {
+      "id": "kept-holes-reused",
+      "added": "2026-12-15",
+      "group": "Speed and loading",
+      "device": "pc",
+      "short": "Play this hole, quit, start again and play it again: the second load takes about 10 seconds, not 15 or more.",
+      "go": {
+        "course": "watling-pines",
+        "hole": 1
+      },
+      "from": "Kept holes reused more often",
+      "ask": "Play the first hole of Watling Pines on Standard, quit the game, start it again and play the same hole: it should load noticeably quicker the second time (about 10 seconds rather than 15 or more). Then try it once more on another day or after a round at a different time of day: still quick. Say the times if one is slow."
+    },
+    {
+      "id": "cheaper-hole-grass",
+      "added": "2026-12-15",
+      "group": "Speed and loading",
+      "device": "pc",
+      "short": "On Medium: smoother than before, and the grass on the tee, fairway and rough the same colours, with stripes and wind waves.",
+      "go": {
+        "course": "watling-pines",
+        "hole": 1,
+        "fps": true,
+        "graphics": "ultra"
+      },
+      "from": "Cheaper grass across the hole on Medium",
+      "ask": "On Medium, stand on Watling Pines' 1st tee with the frame rate showing (Shift + F): it should be noticeably smoother than before. Look closely at the blades of grass on the tee, the fairway and the rough: same colours as before, the fairway's mowing stripes running on through them, the wind's waves passing over. Say if any grass looks a different colour, black, flickers, or lags as the camera moves."
+    },
+    {
+      "id": "cheaper-ground",
+      "added": "2026-12-16",
+      "group": "Speed and loading",
+      "device": "pc",
+      "short": "On Medium: a few frames smoother, and the fairway, tee, green, rough and bunkers the same colours and speckle as before.",
+      "go": {
+        "course": "arrowmill-park",
+        "hole": 9,
+        "fps": true,
+        "graphics": "ultra"
+      },
+      "from": "Cheaper ground on every course",
+      "ask": "On Medium, stand on Arrowmill Park's 9th tee and Watling Pines' 1st tee with the frame rate showing (Shift + F): both should be a few frames a second smoother than before. Look over the fairway, the tee, the fringe and green, the deep rough and the bunkers: the same colours and the same speckle as before. Say if any of them looks flat, blotchy, a different colour, or if a bunker's edge flickers."
+    },
+    {
+      "id": "touch-swing-kinder",
+      "added": "2026-12-17",
+      "group": "Controls",
+      "device": "apk",
+      "short": "On the Beta APK, swing with your finger at Pro, then Amateur: a little off line still goes fairly straight; the pad feels wider.",
+      "from": "Kinder touch controls",
+      "ask": "On a touch screen (the Beta phone app, or a touch screen on the PC), hit a few drives and irons with your finger on the swing pad at Pro, then at Amateur. A finger that comes back up a little off the line, or leans a little, should still go fairly straight; only a clear wander should hook or slice. On the phone the pad should feel wider. Say if it's now too easy, still too harsh, or about right, and at which level."
+    },
+    {
+      "id": "worn-ground-varies",
+      "added": "2026-12-17",
+      "group": "Course look",
+      "device": "pc",
+      "short": "Along the trees on the right: the brown worn ground is narrower and comes and goes, with wavy edges, not one even strip.",
+      "go": {
+        "course": "arrowmill-park",
+        "hole": 6
+      },
+      "from": "Worn ground under trees, narrower and varied",
+      "ask": "Play Arrowmill Park's 6th and look along the line of trees on the right. The brown worn ground under them should be narrower than before and come and go: wider under some trees, hardly any under others, with wavy edges rather than one even strip. A tree by itself should have a worn patch at its foot that's bigger or smaller from tree to tree. Say if it still looks like one even band, or if it's now too little."
+    },
+    {
+      "id": "far-tuft-shadows",
+      "added": "2026-12-16",
+      "group": "Speed and loading",
+      "device": "pc",
+      "short": "On Medium: a little smoother, the far rough in the trees' shade looks as before, and the leaves near and far unchanged.",
+      "go": {
+        "course": "arrowmill-park",
+        "hole": 9,
+        "fps": true,
+        "graphics": "ultra"
+      },
+      "from": "Plain shadows on far grass tufts on Medium",
+      "ask": "On Medium, stand on Arrowmill Park's 9th tee with the frame rate showing (Shift + F): a couple of frames a second smoother than before. Look at the far rough along the tree lines, in the trees' shade: the tufts there should look as they did, at most a touch crisper-edged in the shade. Look at the trees' leaves close up and far off too: just as before. Say if the far rough looks blotchy or speckled, or any leaves look different."
+    },
+    {
+      "id": "pond-reflection-window",
+      "added": "2026-12-17",
+      "group": "Speed and loading",
+      "device": "pc",
+      "short": "On Medium: the pond's whole reflection is there, with no edge cut off or strip missing, as it ripples and a ball flies past.",
+      "go": {
+        "course": "arrowmill-park",
+        "hole": 9,
+        "fps": true,
+        "graphics": "ultra"
+      },
+      "from": "Ponds' reflections and trees drawn quicker on Medium",
+      "ask": "On Medium, stand on Arrowmill Park's 9th tee with the frame rate showing (Shift + F): a few frames a second smoother than before. Look at the pond's reflection of the trees, also while it ripples in a breeze and as a ball flies past: the whole reflection should be there, with no edges cut off, no strip missing at its sides, and no flicker. Say if any part of the reflection is cut short, or the trees look different."
+    },
+    {
+      "id": "bunkers-joined",
+      "added": "2026-12-17",
+      "group": "Bunkers",
+      "device": "both",
+      "short": "Greenside bunkers that ran into each other are one now: one sand, a smooth curved edge, no point of grass, no streaks.",
+      "go": {
+        "course": "nine-oaks",
+        "hole": 6
+      },
+      "from": "Bunkers that run into each other made one",
+      "ask": "Play Nine Oaks or Golf Sim Links (or Hillside Park on the Tour) and look at bunkers that run into each other, such as greenside pairs. Each pair or cluster should now be one bunker: one sand, the edge curving smoothly round where they meet, no sharp point of grass poking in, and no lines, streaks or flicker across the sand where one used to cross the other. Try it on the phone too if you can. Say if any still look like two, if an edge looks too blobby, or if a ball in the curve where they meet doesn't play as sand."
+    },
+    {
+      "id": "designer-bunker-gap",
+      "added": "2026-12-17",
+      "group": "Bunkers",
+      "device": "pc",
+      "short": "In the Bunkers tool, drag a bunker into another: it asks Join them or Leave a gap, and each does what it says.",
+      "go": {
+        "designer": "nine-oaks",
+        "hole": 6
+      },
+      "from": "The hole builder asks before bunkers join",
+      "ask": "In the hole builder's Bunkers tool, drag a bunker into another one, and add a new bunker on top of one. Each time it should ask whether to join them or leave a gap. Join them should make one bunker; Leave a gap should move it just clear, with a strip of grass between. Say if it asks when it shouldn't, or the gap is too big or too small."
+    },
+    {
+      "id": "effects-at-screen-size",
+      "added": "2026-12-17",
+      "from": "Smoothing at the screen's size on Medium",
+      "ask": "On Medium, stand on Arrowmill Park's 9th tee and Watling Pines' 1st tee with the frame rate showing (Shift + F): both should be well up on before (8 to 12 frames a second on the SIM). Look along the fairway's edges, the aim line, flag poles and the leaves against the sky: they may be a touch less smooth. Say if any edge now looks jagged or shimmers as the camera moves.",
+      "group": "Speed and loading",
+      "device": "pc",
+      "short": "On Medium, Arrowmill Park's 9th tee: a good few frames a second smoother? Do edges, the aim line or leaves look jagged?",
+      "go": {
+        "course": "arrowmill-park",
+        "hole": 9
+      }
+    },
+    {
+      "id": "beta-checks-box",
+      "added": "2026-12-17",
+      "group": "Setting up",
+      "device": "pc",
+      "short": "You're using it: does one at a time, with Take me there, OK and Not right, feel quicker than the long list? Say what would help.",
+      "from": "The Beta checks box on the command centre",
+      "ask": "Open the drawer down the right on the command centre: the Beta checks box should be at its top, showing one check. Press Take me there on a check with a hole: the game should go to that hole (asking first if a round's under way). Answer OK or Not right with a few words: the next check should come up. Write something in the box at the foot and press Send to Claude. Say if the box is in the wrong place, too small, or if Take me there goes to the wrong hole."
+    },
+    {
+      "id": "look-down-on-ball",
+      "added": "2026-12-17",
+      "group": "Controls",
+      "device": "both",
+      "short": "Near a green or in a bush, press D: lofted, then overhead, then back. Can you see where the ball lies and the flag?",
+      "go": {
+        "course": "watling-pines",
+        "hole": 1
+      },
+      "from": "Lofted and overhead views (D)",
+      "ask": "Play a ball into a bush or long grass near a green. Press D (on the phone, the Look down button): the camera should rise to a lofted view behind the ball, with the ball and the flag both in the picture and the bushes round the ball see-through. Press D again for straight overhead, and again to go back behind the ball. Turn the aim with the arrows in each. Say if the ball's hidden, the flag's out of the picture, the camera ends up in a tree, or either view would be better higher, lower or angled differently."
+    },
+    {
+      "id": "graphics-stay-medium",
+      "added": "2026-12-17",
+      "group": "Speed and loading",
+      "device": "pc",
+      "short": "Over a few days, updates and all: does every start stay on Medium? If one is on Standard, does a message say why?",
+      "from": "Graphics stay on the setting you chose",
+      "ask": "Set Graphics to Medium (Settings, How it looks) and play as usual over the next few days, including installing a Beta update and closing the game while it's still loading. Each time it starts, Settings should still say Medium and the frame rate box (Shift + F) should say Medium. If a start ever comes up on Standard, a message should say why (it's kept in the Messages box), and the start after should be back on Medium. Say if it drops to Standard without a message, or stays there."
+    },
+    {
+      "id": "highlights-sharper",
+      "added": "2026-12-17",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "Play the 9th to the end and press W: the highlights should look sharp, leaves and grass clear as the camera moves, and the game shouldn't stutter as each ball stops.",
+      "go": {
+        "course": "golf-sim-links",
+        "hole": 9
+      },
+      "from": "Sharper, lighter round highlights",
+      "ask": "Play the last hole of a round (a drive into the trees helps) and, at the round card, Watch highlights (W) and Watch every shot (E). The videos should look much sharper than before: the leaves and the grass stripes clear, not smeared into blocks, as the camera follows the ball. While you play, the game shouldn't catch or stutter as each ball comes to rest (that's when a shot's video is written). Say if a highlight is missing, won't play, or still looks soft."
+    },
+    {
+      "id": "putts-per-hole",
+      "added": "2026-12-17",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "Finish a round (or open a round's Card on My stats) and press P: the scorecard should show your putts on each hole.",
+      "from": "Putts per hole on the round card",
+      "ask": "At the end of a course round, on the round card, press Putts per hole (or P). The scorecard's score row should become a PUTTS row with how many putts you took on each hole, a one putt ringed and a three putt boxed, and OUT, IN and TOT showing your putts. Beside the card it should say the round's putts, one putts and three putts. Press P again and the scores come back. Try Save picture while it shows the putts: the saved picture should be the putts card. Say if any hole's putts look wrong."
+    },
+    {
+      "id": "lost-in-bushes-choice",
+      "added": "2026-12-17",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "Hit a test shot into the bushes: a card should ask where to drop (back to the tee, out of the bushes, back on the line...) instead of placing the ball for you.",
+      "go": {
+        "course": "arrowmill-park",
+        "hole": 7
+      },
+      "from": "Choose where to drop when lost in the bushes",
+      "ask": "In a round, put a ball into a thicket of bushes (a test shot into the scrub beside the fairway). When it says Lost in the bushes, a card should come up asking where from: Back to the tee (or where you played from), Out of the bushes, Back on the line, and sometimes Within two club-lengths, each numbered and marked on the hole. Pick one and you should be able to move the spot before dropping; it should refuse a spot back in the bushes, and there's no Play it as it lies. Check the score counts one penalty stroke, and say if any choice puts the ball somewhere awful."
+    },
+    {
+      "id": "scrub-on-the-ground",
+      "added": "2026-12-17",
+      "group": "Course look",
+      "device": "both",
+      "short": "Ride the cart from Arrowmill Park's 5th to the 6th tee: the dark scrub beyond the tee sits on the ground, no daylight under it.",
+      "go": {
+        "course": "arrowmill-park",
+        "hole": 5
+      },
+      "from": "Scrub beyond the hole sits on the ground",
+      "ask": "On Arrowmill Park, finish the 5th and ride the cart to the 6th tee. Look across the tee at the dark masses of scrub and bushes beyond it: they should sit on the ground, with no gap or daylight under them, on the phone as well as the PC. Say if any still float, and on which hole or course."
+    },
+    {
+      "id": "cart-paths-one-and-clear",
+      "added": "2026-12-17",
+      "group": "Carts and paths",
+      "device": "pc",
+      "short": "Finish the 2nd with the cart on and Watch the drive to the 3rd tee: one path, not two side by side, and the cart on it and round any tree, never through one.",
+      "go": {
+        "course": "arrowmill-park",
+        "hole": 2
+      },
+      "from": "One path where there were two, and the cart round trees and bushes",
+      "ask": "On Arrowmill Park, finish the 2nd and Watch the drive to the 3rd tee. Between the green and the tee there should be one path where two used to run side by side and cross, with the paths that join it meeting it cleanly. The cart should drive along it, swing just off it round a tree standing on its edge and straight back on, and never go through a trunk, a bush or the scrub. Try Arrowmill's 7th to 8th and Watling Pines' 14th to 15th too. Say which hole if you still see two paths side by side, a path that doubles back, or the cart through a tree or a bush."
+    },
+    {
+      "id": "lighter-shadows-pond-fourth",
+      "added": "2026-12-18",
+      "group": "Speed and loading",
+      "device": "pc",
+      "short": "On Medium, Arrowmill Park's 9th tee: smoother still? Do tree shadows look grainy, or the pond's reflection lag?",
+      "go": {
+        "course": "arrowmill-park",
+        "hole": 9
+      },
+      "from": "Lighter soft shadows and the pond every fourth frame on Medium",
+      "ask": "On Medium, stand on Arrowmill Park's 9th tee with the frame rate showing (Shift + F): a few frames a second smoother than the last Beta. Look at the tree shadows on the tee and fairway, close and far: still soft-edged, not grainy or speckled. Hit a shot and watch the pond as the camera follows: its reflection should keep up without visibly jumping. Say if shadows look grainy or hard, or the reflection judders."
+    },
+    {
+      "id": "control-centre-trays",
+      "added": "2026-12-18",
+      "group": "Controls",
+      "device": "pc",
+      "short": "On the range, look at the control centre: every box in its place, none on top of another, the game picture in the bottom-left corner.",
+      "go": {
+        "mode": "range"
+      },
+      "from": "Control centre in fixed places",
+      "ask": "With the control centre open, hit a few shots on the range, then go to the putting green and a course. Every box should sit in its own place with nothing hidden behind anything: This shot and Messages down the left with the game picture at the bottom-left (its ⤢ fills the screen), what you're playing in the middle, the last shot's numbers down the right. Nothing can be dragged now. Open the ⋯ at the top right: you can still tick boxes on and off, put one in a drawer, add a box and set the blank area for your webcam. Try the screen at half width too if you use it that way."
+    },
+    {
+      "id": "control-centre-moments",
+      "added": "2026-12-18",
+      "group": "Controls",
+      "device": "pc",
+      "short": "Play a hole on a course: the control centre's middle should change from the map (tee, fairway) to the read (green) to the scorecard (holed), with Next hole yellow in Now.",
+      "go": {
+        "course": "arrowmill-park",
+        "hole": 1
+      },
+      "from": "Control centre scenes",
+      "ask": "Play the 1st with the control centre open. On the tee and in the fairway the middle shows the hole's map first and the scorecard beside it. On the green the line's read replaces the map. When you hole out, the scorecard is on its own and the Now box at the top left has Next hole in yellow. Watch that nothing in the middle changes while the ball is in the air, and that no box can be dragged or resized."
+    },
+    {
+      "id": "leafy-trees-30m",
+      "added": "2026-12-19",
+      "group": "Course look",
+      "device": "pc",
+      "short": "On Medium, look at the leafy trees from about 30 m: no leaves floating off the crowns, no bare branch ends, trunks in one piece.",
+      "go": {
+        "course": "arrowmill-park",
+        "hole": 16
+      },
+      "from": "Leafy trees from 30 m",
+      "ask": "On the Medium setting, play Arrowmill Park's 16th and look at the leafy trees beside the hole from about 30 m away, as you would from the tee or the fairway, then walk the ball closer to a few. The crowns should look full, with no little clumps of leaves hanging in the air off their edges or underneath. Branches should run into the leaves rather than stick out bare, a horse chestnut's white flower candles should sit on its crown, and every trunk should be one piece up into its branches. Say which tree if anything still floats or looks broken, or if the picture is less smooth than it was."
+    },
+    {
+      "id": "leaf-lump-shapes",
+      "added": "2026-12-19",
+      "group": "Course look",
+      "device": "pc",
+      "short": "Look at the leafy trees' outlines: layered, uneven clumps of leaves, not round balloons.",
+      "go": {
+        "course": "arrowmill-park",
+        "hole": 16
+      },
+      "from": "Leaf clumps in their own shapes",
+      "ask": "On Medium, play Arrowmill Park's 16th and look at the oaks, beeches, chestnuts and hawthorns beside the hole from about 30 m, then from further off and close up. Their crowns should look layered and uneven, each clump of leaves a little flatter and tilted, not a pile of round balls. Say which tree if a clump looks like a flat pancake or disc, if leaves hang loose from a crown, or if the tree changes shape as you walk towards it."
+    },
+    {
+      "id": "last-one-holing-solo",
+      "added": "2026-12-19",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "Play a Last One Holing round on your own: does going out feel fair, and how does the clock feel?",
+      "from": "Last One Holing, step 1",
+      "ask": "Pick a nine-hole course, open Play, then Last One Holing in the side panel, leave the start values (30 golfers, 9 holes, handicaps on, 2, 3 and 4 minutes by par with 10% more each hole) and press Start. Play it as you would at the bay. Your clock is at the top, who's still playing down the left (you at the top) and who's finished down the right, with the red names at the bottom going out as it stands. Once you've holed out, Skip the wait finishes the field. Say whether being knocked out feels fair, whether the clock felt too tight or too easy, and whether the lists are easy to follow. Then try one with No clock to compare."
+    },
+    {
+      "id": "control-centre-new-boxes",
+      "added": "2026-12-19",
+      "group": "Controls",
+      "device": "pc",
+      "short": "Play a short round: This hole on the tee, To the pin in the fairway, your putt's numbers in Last shot on the green, and Round stats and Highlights at the end.",
+      "go": {
+        "course": "arrowmill-park",
+        "hole": 1
+      },
+      "from": "Control centre scene boxes",
+      "ask": "With the control centre open, play a few holes (a 3-hole round is enough to reach the end). On each tee a This hole box shows the par, length, stroke index and what's in play. In the fairway and around the green, To the pin shows the yards to the front, the pin and the back. Once you're putting, Last shot shows your last putt: its length, where it finished, ball speed, start line and pace. When the round's over, Round stats and Highlights sit beside the scorecard. Check the yards look right against the map and nothing overlaps."
+    },
+    {
+      "id": "last-one-holing-watch",
+      "added": "2026-12-19",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "Last One Holing: watch the crowd's shots and someone else's ball, then try sudden death",
+      "from": "Last One Holing, step 1's second half",
+      "ask": "Start a Last One Holing round. As you play, the made-up golfers' shots appear faintly in their own colours (the dot by each name). Tap a name in either list to watch that golfer: the camera follows their ball, through the air too; Next moves on, Back to my ball comes back. Get knocked out once (a big score on a hole does it): press Watch to follow the field hole by hole, try Skip to the last hole, then Leave for the card. Watchers show as an eye by a name, and \"watching you\" at the top once friends can watch you, so you won't see that on your own yet. For sudden death, play one with 8 golfers and Handicaps off and try to stay level to the end. Say whether the lines are too faint or too busy, whether watching is easy to follow, and whether sudden death is clear."
+    },
+    {
+      "id": "smoother-flights-trees",
+      "added": "2026-12-19",
+      "group": "Speed and loading",
+      "device": "pc",
+      "short": "On Medium, hit a long drive at Arrowmill Park's 9th and watch the flight: smoother, trees the same",
+      "go": {
+        "course": "arrowmill-park",
+        "hole": 9
+      },
+      "from": "Speed round 8 (flights on the SIM PC)",
+      "ask": "On Medium, with the FPS readout on, hit two or three long drives on Arrowmill Park's 9th and watch the ball fly down the tree-lined hole. Flights should be smoother than before (about 55 frames a second on the SIM PC, from about 45). Say whether any tree pops in or out at the edge of the screen, flickers, or draws in the wrong order (a far tree over a near one), and whether the flags and windsocks still wave."
+    },
+    {
+      "id": "control-centre-tidy",
+      "added": "2026-12-19",
+      "group": "Controls",
+      "device": "pc",
+      "short": "On the range: Beta checks in the right drawer, Tour and Online in the top strip, steady text sizes",
+      "go": {
+        "mode": "range"
+      },
+      "from": "Control centre tidy-up after 3.0.911",
+      "ask": "In the control centre, open the drawer on the right: this list should be there, and nothing of it behind the Now box. Check the strip along the top shows Tour, Online and Settings by name, and that each opens its panel neatly below the strip with nothing from behind showing through. Then play a few holes: the text in the middle box should stay the same size from the tee to the green and at the end, never huge one moment and tiny the next."
+    },
+    {
+      "id": "beta-tour-looks-the-same",
+      "added": "2026-12-19",
+      "group": "Controls",
+      "device": "pc",
+      "short": "Open the Tour: it should look as it does in A² Golf",
+      "go": {
+        "mode": "range"
+      },
+      "from": "Control centre tidy-up after 3.0.911",
+      "ask": "Press Tour in the strip. You should see this week's boards and events with their tabs, as in A² Golf, with a line saying the Tour is played on A² Golf. Press Play it on an event: it should only say that again, not start anything."
+    },
+    {
+      "id": "last-one-holing-fixes",
+      "added": "2026-12-19",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "Last One Holing: the view stays on the green after you hole out, the field tees off spread out, and a ball that drops is a golfer finished",
+      "from": "Last One Holing fixes after the first play",
+      "ask": "Play a few holes of Last One Holing. As a hole opens, nobody should hit straight away: the first shots come from about 10 seconds in, spread out. When you hole out, the camera should stay on the green while the others putt out (tap a name to follow one) and only go on to the next tee once the hole closes. When you see a made-up golfer's ball drop, they should move to the finished list at that moment. Where a handicap stroke counts on a hole, your line shows your strokes and the net score, for example 3 · -2 net."
+    },
+    {
+      "id": "last-one-holing-everywhere",
+      "added": "2026-12-19",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "Last One Holing: no cart, the lists in a recording and on the command centre",
+      "from": "Last One Holing on every screen",
+      "ask": "Start Record, then play a few holes of Last One Holing with the command centre open. After you hole out you should stay on the green until everyone's finished, then go straight to the next hole, with no cart. On the command centre a Last One Holing box shows your clock and both lists (tap a name to watch that golfer), and sudden death shows there too. Afterwards play the recording: the clock, the two lists and any sudden death box should be in it, where they are over the picture. Say if anything's too small to read in the video. Also watch the big hole clock at the top (amber under 30 seconds, red under 10), and try a buzzer beater: hit a putt in the last second; if it drops after the clock reaches nought, it should still count."
+    },
+    {
+      "id": "last-one-holing-friends",
+      "added": "2026-12-19",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "Last One Holing with friends: make a room, have someone join with its code, play and watch each other",
+      "from": "Last One Holing, step 2: the room and playing with friends",
+      "ask": "Open Play, then Last One Holing in the side panel, and press Make a room under With friends: a six-character code shows with you in the list. On a second PC with A² Golf Beta (a friend's - another player on the same PC won't do), type the code and press Join - their name should appear on both. Press Start the round. Both bays go to the 1st together with made-up golfers filling the room. Hit a shot on one: it should fly faintly on the other in that player's colour. Tap the other player's name to watch them: they should see \"watching you\" with the number at the top, and a note saying who. Play a hole out on both: the next hole opens for both together after the pause (a shot before then is turned away, saying how long). Get one of you knocked out and press Watch. If you have only one PC, make a room and start it on your own to check it plays as the solo game does. Say if anything lags, jumps or doesn't match between the two."
+    },
+    {
+      "id": "control-centre-screens-fixes",
+      "added": "2026-12-19",
+      "group": "Controls",
+      "device": "pc",
+      "short": "Course: the heading says where the ball is, the club matches Now, no swing buttons on the green, nothing cut off",
+      "go": {
+        "course": "watling-pines",
+        "hole": 1
+      },
+      "from": "Fixes from the control centre screenshots, 19 Dec",
+      "ask": "Play a hole in the control centre. After each shot the heading over the middle should say where the ball is (In the trees, In the rough...). The club in the top strip should match the one in the Now box, including the putter on the green. On the green the Punch / Part swing / 25% buttons should be gone. Messages should sit under Last shot on the right, Now should never be cut off, and Messages shouldn't still say Warming up. Also try the chipping and putting greens."
+    },
+    {
+      "id": "control-centre-game-quarter",
+      "added": "2026-12-19",
+      "group": "Controls",
+      "device": "pc",
+      "short": "The game view fills the bottom-left quarter; Messages in a tab on the left, the latest two at the bottom right",
+      "go": {
+        "course": "watling-pines",
+        "hole": 1
+      },
+      "from": "Game view in the bottom-left quarter, 19 Dec",
+      "ask": "In the control centre the game (or recording) view should fill the bottom-left quarter of the screen with Now above it, nothing cut off. The latest two messages show at the bottom right; press them and the Messages tab down the left opens with them all, and shuts again from its tab. A card that wants an answer should still pop up in sight. Check the hole map runs full height beside the game view, and try the range too. Play a few shots of a hole: the game view should stay the same size throughout, the next shot's buttons should be in their own box at the top right, nothing in Now cut off, and the longer advice on the lie and the read shows in its own box down the right, under Last shot."
+    },
+    {
+      "id": "control-centre-no-box-behind-now",
+      "added": "2026-12-21",
+      "group": "Controls",
+      "device": "pc",
+      "short": "On the range with the right-hand drawer shut, nothing shows through behind Now",
+      "go": {
+        "mode": "range"
+      },
+      "from": "Box behind Now, 21 Dec",
+      "ask": "Open the range with the drawers down both sides shut. Look at the left edge of Now, next to the Messages tab, and just above it: no slivers of another box's words or buttons should show behind it. Open the right-hand drawer's Beta checks tab and shut it again, and look once more."
+    },
+    {
+      "id": "last-one-holing-film-fixes",
+      "added": "2026-12-19",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "Last One Holing: the lists move while your ball flies, the cut shows big, others' balls look right by the cup",
+      "from": "Last One Holing fixes found filming its trailer",
+      "ask": "Play an 18-hole Last One Holing round with 8 golfers and Handicaps off. While your drive is in the air, the two lists and the others' scores should keep moving, not stop and then catch up. When a hole closes with you still in, \"You're through\" and how many are out and left show big in the middle of the picture for a few seconds. Look at the others' balls round the cup from the green view: they should look like golf balls, not big blobs (far down the fairway they're still drawn bigger so you can follow them). Tap a name and watch someone between their shots: the camera should drift slowly rather than sit still. If you reach sudden death after the last hole, the hole's card should say the hole you just played and that sudden death is next."
+    },
+    {
+      "id": "last-one-holing-bay-view",
+      "added": "2026-12-20",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "Last One Holing in bay view: the lists at the edges, nothing over the middle of the hole or the bay's own words; watching ends with the hole",
+      "from": "Last One Holing fixes found filming a whole hole",
+      "ask": "Start a Last One Holing round and press B for bay view. The hole clock should sit in the middle at the top, under the words along the top. Who's playing goes down the left, under the hole's line and the lie. Who's finished goes on the right, just left of the hole map. Nothing of Last One Holing should cover the middle of the picture (the fairway, the flag, the cup), your name, the club, the shot's result, the lie, the map or the numbers along the bottom. Tap a name to watch someone, and keep watching as the hole closes: on the next tee the camera should be behind your own ball, with no \"Watching\" bar."
+    },
+    {
+      "id": "last-one-holing-second-take",
+      "added": "2026-12-20",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "Last One Holing: \"You're through\" over the green, sudden death's sign clear of the clock, real-size balls by the cup",
+      "from": "Last One Holing fixes from the films' second take",
+      "ask": "Play Last One Holing with 8 golfers and Handicaps off. When a hole closes with you still in, \"You're through\" should show over the green you've just finished for about four seconds, then the next tee comes up without it. From the green view, the others' balls round the cup should be the size of your own ball. If you reach sudden death, the red Sudden death sign should sit just under the hole clock, its top edge not covered."
+    },
+    {
+      "id": "online-host-a-game",
+      "added": "2026-12-20",
+      "group": "Controls",
+      "device": "pc",
+      "short": "Online: Host a game picks what you're playing first - Last One Holing among them - then one Host button",
+      "from": "Your screenshot of the Online tab: Host a game and Play together side by side, no Last One Holing",
+      "ask": "Open Online (Play now). There should be two boxes: Host a game and Join a game, and no Play together box of its own. In Host a game, pick what you're playing: Round, Play together or Last One Holing on the course, or a practice game. Its setup shows under it: the course with Change, the game (stroke play...) for a round, and for Last One Holing its golfers, holes, handicaps and clock. Pick Last One Holing and press Make the room - get a code: the room's code and who's in should show in the Online box, with Start the round. On another PC, typing that code into Join a game's one box should join the room."
+    },
+    {
+      "id": "last-one-holing-recording-panel",
+      "added": "2026-12-20",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "Last One Holing: the recording's own lists panel, the hole's clock after you finish, ties on the hole, tracers on the green",
+      "from": "Last One Holing's lists in recordings, and tracers once you've holed out",
+      "ask": "Start Record, then play a couple of holes of Last One Holing. In the recording (the command centre's Game screen box on Recording, or the video afterwards), the lists shouldn't be over the middle of the picture. A panel down the right of the game's picture should show how many are left, your clock, who's playing, who's finished and the red names going out, in the same look as the rest of your scene. Sudden death's sign and \"You're through\" still show over the picture. Say whether it fits in with the scene, or where you'd rather it sat. When you hole out and the view stays on the green, the others' tracers should be at full strength, not faint. After you hole out, the clock should stay up as \"Hole closes\" with the time left for the field, over the picture, in the command centre's box and in the recording's panel. With more than 12 left, nobody level on the hole with others should show in red as out as it stands. With 12 or fewer, a tie is split on the round so far, and the red list's title says so."
+    },
+    {
+      "id": "last-one-holing-pace-tiebreak",
+      "added": "2026-12-20",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "Last One Holing: time only as the last tie-break, when the field's well behind",
+      "from": "Finishing time as the last-resort tie-break",
+      "ask": "Play Last One Holing with 100 golfers on 9 holes. It's rare, but if a big tie on the cut line has left too many in, the red \"Out as it stands\" title says \"level: the slowest over the hole go\", and anyone sent out that way is told \"level, but slowest over the hole\". With fewer golfers, or early in the round, a tie should never be split by time. Say whether it ever happens and whether it feels fair when it does."
+    },
+    {
+      "id": "change-scene-button",
+      "added": "2026-12-21",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "Change scene on the command centre's Game screen box",
+      "from": "A Change scene button next to Replay and Save",
+      "ask": "On the command centre's Game screen box, press Change scene (beside Replay and Save). A list of your recording's scenes should open, the one on now highlighted. Pick another: the box should switch to Recording and show the new scene straight away. Edit scenes… at the bottom should open the Recording panel's Scenes. Say whether that's easy enough, or where else you'd want it."
+    },
+    {
+      "id": "last-one-holing-move-lists",
+      "added": "2026-12-21",
+      "group": "Rounds, stats and sound",
+      "device": "pc",
+      "short": "Last One Holing: move the lists in a scene and on the game screen",
+      "from": "Last One Holing's lists movable in scenes and on the game screen",
+      "ask": "Open the Recording panel: every scene should have a Last One Holing layer down the right with a made-up field in it. Drag it and size it where you want it, then play a hole of Last One Holing while recording and check it's where you put it, in your scene's look. Then on the game screen, in bay view press Shift + B: the clock, Playing and Finished should each have a frame - drag them, size them with − and +, press Enter, and check they stay put as the lists change through the hole and onto the next."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+/* The top bar's five tabs (bartabs.js; rough cut 2 in docs/roughcuts/menus.html):
+   Home, Play, Practice, Tour, Online in the bar's pill (theme.css), the lit
+   one yellow and saying where you are - and Play's and Practice's short
+   lists, opened under their tab. Over theme.css; the Tour's tab is
+   tour.css's, Online's style.css's. */
+
+/* Where you are, after the lit tab's name: "Practice · Range". A long
+   course name is cut short rather than pushing the bar onto two rows. */
+header.topbar nav .tab-at {
+  display: inline-block;
+  max-width: 13em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+header.topbar nav .tab-at::before {
+  content: "·";
+  margin: 0 0.4em;
+}
+header.topbar nav .tab-at[hidden] {
+  display: none;
+}
+/* A list open under its tab: the tab ringed, as the Tour's and Online's
+   are while their panels are open. */
+header.topbar nav button.door-tab[aria-expanded="true"]:not(.active) {
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+header.topbar nav button.door-tab[aria-expanded="true"].active {
+  box-shadow: 0 0 0 2px rgba(255, 210, 63, 0.35);
+}
+/* Short of room (1280 px and the controls window's half), a course's name
+   shorter still. */
+@media (max-width: 1480px) {
+  header.topbar nav .tab-at {
+    max-width: 10em;
+  }
+}
+body.controls-window header.topbar nav .tab-at {
+  max-width: 10em;
+}
+
+/* The short list: under its tab, over the picture and any panel. */
+.bar-drop {
+  position: fixed;
+  z-index: 1065;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 230px;
+  padding: 6px;
+  border-radius: 14px;
+  background: #0d2318;
+  border: 1px solid var(--edge-strong);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55);
+  font-size: 14px;
+}
+.bar-drop[hidden] {
+  display: none;
+}
+.bar-drop button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2.4em;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: left;
+  white-space: nowrap;
+}
+.bar-drop button:hover,
+.bar-drop button:focus-visible {
+  background: rgba(111, 220, 151, 0.12);
+  outline: none;
+}
+.bar-drop button.on {
+  background: rgba(255, 210, 63, 0.14);
+  color: var(--accent);
+}
+.bar-drop kbd {
+  padding: 0 0.45em;
+  border: 1px solid var(--edge-strong);
+  border-radius: 5px;
+  color: var(--text);
+  font: 600 0.85em var(--font-display);
+}
+.bar-drop small {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.85em;
+}
+.bar-drop hr {
+  width: 100%;
+  margin: 4px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+/* Drawn larger with the top bar (Settings, Screens, Bigger top bar and side
+   panel; and on the phone, a row for a thumb). */
+html[data-big-bars="on"] body:not(.controls-window) > .bar-drop {
+  zoom: var(--big);
+}
+html.pocket .bar-drop button {
+  min-height: 44px;
+  align-items: center;
+  font-size: 16px;
+}
